@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Что умеет ChatGPT</title>
+<title>Что умеет ChatGPT | Первые шаги и GitHub</title>
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f8f9fd">
-<meta name="description" content="Выберите раздел ChatGPT, посмотрите короткий пример и откройте приложение.">
+<meta name="description" content="Первые шаги в ChatGPT и GitHub. Наглядные примеры и кнопки запуска ChatGPT для Mac и iPhone.">
 <style>
 @font-face {
   font-family: 'Manrope';
@@ -127,10 +127,52 @@ dialog::backdrop{background:#0b1c3e80;backdrop-filter:blur(4px)}body:has(dialog[
 @media(max-width:600px){header{min-height:69px;gap:6px}.logo{font-size:1.09rem;gap:6px}.logo svg{width:32px;height:32px;border-radius:10px;padding:5px}.switch button{font-size:.94rem;min-height:38px;gap:4px;padding:5px 9px}.switch button svg{height:18px;width:18px}.hero{padding:24px 0 20px}.hero h1{font-size:clamp(1.85rem,7.85vw,2.85rem)}.hero p{font-size:1rem;margin-top:10px;padding:0 4px}main{gap:12px}article{border-radius:18px;padding:0 13px 10px}.illustration{height:85px;margin:0 -13px 12px}.title{font-size:1.28rem}.desc{font-size:1rem;line-height:1.35;margin:5px 0 12px}.actions{display:grid;gap:0;grid-template-columns:1fr}.actions .btn,.example{font-size:1rem;min-height:44px;padding:8px 2px}.example{padding-top:10px;margin-bottom:-5px}.body{padding:0 19px 19px;font-size:1.065rem}.bar{padding:11px 16px}.quote{padding:15px 16px}.body h2{font-size:1.65rem}}
 @media(max-width:370px){.logo svg,.switch svg{display:none}.title{font-size:1.1rem}.desc{font-size:.97rem}article{padding:0 10px 8px}main{gap:8px}.hero h1{font-size:1.68rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.jump{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:20px auto 0}
+.jump a{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:1.04rem;min-height:45px;padding:8px 18px;font-weight:770;color:#1746b7;background:#e6eeff;border-radius:13px}
+.jump a:last-child{background:#eae6fb;color:#5532a3}
+.jump a:hover{box-shadow:inset 0 0 0 2px currentColor}
+.jump svg{width:21px;height:21px}
+.hero{padding:32px 0 25px}
+.lessons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
+.course{--course:#1547bd;--tint:#e2ebff;scroll-margin-top:16px;min-width:0;background:#fff;border-radius:22px;border:1px solid #e4e9f1;overflow:hidden}
+.course:last-child{--course:#583399;--tint:#ede7ff}
+.coursehead{background:var(--tint);display:flex;align-items:center;gap:14px;padding:21px 24px;color:var(--course)}
+.coursehead h2{color:#142139;font-size:1.64rem;letter-spacing:-.04em;line-height:1.18}
+.coursehead svg{height:36px;width:36px}
+.lesson{display:flex;align-items:center;width:100%;text-align:left;padding:19px 23px;gap:12px;border-top:1px solid #e8ebf3}
+.lesson:hover{background:#f7f9ff}
+.lesson span{flex:1}
+.lesson b{display:block;font-weight:780;font-size:1.145rem;line-height:1.32;letter-spacing:-.023em}
+.lesson small{display:block;font-size:1.02rem;line-height:1.45;color:#465873;margin-top:4px;font-weight:510}
+.lesson svg{color:var(--course);width:25px;height:25px}
+.lesson:focus-visible{outline-offset:-4px}
+.course:target .coursehead{box-shadow:inset 0 -3px 0 var(--course)}
+.next{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap;border-top:1px solid #e0e6f4;margin-top:21px;padding-top:12px}
+.next button{font-weight:730;font-size:1rem;color:#1949be;min-height:44px}
+.next button:hover{text-decoration:underline}
+.next .previous{color:#495873}
+.exercise{margin:17px 0;background:#f1f5ff;border-radius:16px;padding:17px}
+.exercise p{font-size:1.06rem}
+.variants{display:flex;gap:5px;margin-bottom:14px}
+.variants button{font-weight:720;color:#3d5379;background:#dfe8ff;min-height:44px;flex:1;border-radius:11px;font-size:1rem}
+.variants button[aria-pressed=true]{color:white;background:#1b50d7}
+.exercise .demoText{margin:10px 0;font-weight:620;font-size:1.1rem;line-height:1.52}
+.exercise .hint{font-size:.995rem}
+.exercise .copy{margin:0}
+.exercise .change{font-weight:740;color:#90351a}
+.exercise .change.after{color:#04604f}
+.demoText mark{background:#d6f2e7;padding:0 2px;color:#075c42}
+.ghLink{display:block;color:#1949be;font-weight:730;text-decoration:underline;text-underline-offset:3px;margin:13px 0}
+.body .ghLink.btn{color:white;text-decoration:none}
+@media(max-width:850px){.coursehead{padding:17px}.coursehead h2{font-size:1.38rem}.coursehead svg{width:30px;height:30px}.lessons{gap:15px}.lesson{padding:16px}.lesson b{font-size:1.09rem}.lesson small{font-size:1rem}}
+@media(max-width:710px){.lessons{grid-template-columns:1fr;margin-top:25px;gap:23px}.course{border-radius:18px}}
+@media(max-width:600px){.hero{padding:22px 0 18px}.jump{gap:8px;margin-top:14px}.jump a{gap:6px;min-height:44px;padding:8px 9px;font-size:1rem;flex:1;letter-spacing:-.022em}.jump a svg{width:18px;height:18px}.coursehead h2{font-size:1.44rem}.lesson svg{width:21px}.variants button{font-size:.99rem}}
+@media(max-width:390px){.jump a svg{display:none}.jump a{padding:6px 3px}}
 </style></head>
 <body><header><div class="logo">ChatGPT</div><div class="device"><button class="help">Как открыть приложение?</button><div class="switch" aria-label="Устройство" role="group"><button id="mac">Mac</button><button id="ios">iPhone</button></div></div></header>
-<div class="hero"><h1>Что умеет <span>ChatGPT?</span></h1><p>«Открыть» запускает приложение. «Пример» показывает, что можно спросить.</p></div>
-<main></main>
+<div class="hero"><h1>Что умеет <span>ChatGPT?</span></h1><p>«Открыть» запускает приложение. «Пример» показывает, что можно спросить.</p><nav aria-label="Короткие уроки" class="jump"></nav></div>
+<main aria-label="Возможности ChatGPT"></main>
+<div class="lessons"></div>
 <footer><p id="note"></p><button class="help">Как открыть приложение?</button></footer>
 <dialog aria-labelledby="modalTitle"><div class="bar"><span id="label"></span><button aria-label="Закрыть" class="close"></button></div><div class="body"></div></dialog>
 <script>
@@ -187,7 +229,11 @@ function help(){
 }
 function example(i){
  const d=data[i],step=ios&&i===6?'Если на iPhone нет Codex, откройте его на Mac. На телефоне можно начать с описания программы в чате.':d[7]
- openBox(d[0],'<p>'+d[5]+'</p><div class="quote"><strong>'+(i===7?'Текст для настроек':i===1?'Что сказать':'Пример запроса')+'</strong><p id="prompt">'+d[6]+'</p><button class="copy" aria-live="polite">'+icon('copy')+'Скопировать текст</button></div><p>'+step+'</p>'+launch(i,true)+'<details><summary>Как вставить текст?</summary><p class="hint">'+(ios?'Удерживайте поле ввода и выберите «Вставить».':'Нажмите в поле ввода, затем нажмите Command + V.')+'</p></details>')
+ openBox(d[0],'<p>'+d[5]+'</p><div class="quote"><strong>'+(i===7?'Текст для настроек':i===1?'Что сказать':'Пример запроса')+'</strong><p id="prompt">'+d[6]+'</p>'+copyButton()+'</div><p>'+step+'</p>'+launch(i,true)+'<details><summary>Как вставить текст?</summary><p class="hint">'+(ios?'Удерживайте поле ввода и выберите «Вставить».':'Нажмите в поле ввода, затем нажмите Command + V.')+'</p></details>')
+ bindCopy()
+}
+function copyButton(){return '<button class="copy" aria-live="polite">'+icon('copy')+'Скопировать текст</button>'}
+function bindCopy(){
  $('.copy').onclick=async e=>{
  const b=e.currentTarget,p=$('#prompt');let ok=false
  try{await navigator.clipboard.writeText(p.textContent);ok=true}catch{const sel=getSelection(),r=document.createRange();r.selectNodeContents(p);sel.removeAllRanges();sel.addRange(r);try{ok=document.execCommand('copy')}catch{}}
@@ -202,5 +248,65 @@ document.addEventListener('click',e=>{
  if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)modal.close()}
 })
 $('#mac').onclick=()=>{ios=false;draw()};$('#ios').onclick=()=>{ios=true;draw()};draw()
+
+paths.book='<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/><path d="M5 9q2-.5 4 .5M15 9.5q2-1 4-.5"/>'
+paths.branch='<circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="5" r="2.6"/><path d="M6 8v8m12-8c0 9-12 1-12 9"/>'
+paths.expand='<circle cx="12" cy="12" r="9"/><path d="M8 12h8m-4-4v8"/>'
+const repo='https://github.com/Sa-n4e-zzz/inzhener-gpt'
+const groups=[['start','С чего начать','book'],['github','Основы GitHub','branch']]
+const lessons=[
+ {title:'Как задать первый вопрос',sub:'Научитесь уточнять, какой ответ Вам нужен.',intro:'Назовите задачу, важное условие и вид ответа. Сравните два вопроса про одну и ту же поездку.',variants:[
+ ['Коротко','Что посмотреть в Казани?','Подойдёт, если Вы только собираете идеи.'],
+ ['Точнее','У меня три часа в Казани. Начну у Кремля и хочу пройти не больше двух километров. Предложи три остановки и укажи время на каждую.','У ChatGPT теперь есть точка старта, ограничение по расстоянию и форма ответа.']
+ ],tip:'Скопируйте подходящий вопрос, откройте чат и вставьте текст.'},
+ {title:'Как продолжить разговор',sub:'Уточните ответ или найдите старый чат.',intro:'Если тема та же, пишите в том же разговоре. Например, после ответа о поездке поменяйте одно условие.',prompt:'А если пойдёт дождь? Замени прогулку музеем и оставь те же три часа.',tip:'Чтобы вернуться к разговору, откройте поиск по чатам и введите «Казань». На другом устройстве войдите в ту же учётную запись. Для новой темы начните новый чат.',again:true},
+ {title:'Как приложить документ',sub:'Попросите найти важное в файле или на фото.',intro:'Для тренировки возьмите инструкцию к бытовому прибору. Не отправляйте пароли, подписи и чужие личные данные.',prompt:'Найди в инструкции, как включить таймер. Укажи раздел или страницу и процитируй нужную строку. Если это не описано, скажи об этом.',tip:'Убедитесь, что имя файла появилось в чате. Отправьте вопрос и сверьте ответ с указанной страницей.',file:true},
+ {title:'Как проверить ответ',sub:'Найдите источник, дату и точную цитату.',intro:'Расписание и цены меняются. Попросите поискать свежие сведения и дать ссылку прямо на сайт организации.',prompt:'Найди на официальном сайте музея-заповедника «Казанский Кремль» часы работы на ближайшую субботу. Укажи дату, название музея и ссылку на расписание.',tip:'Откройте ссылку и проверьте, о каком здании и какой дате идёт речь. Если источник недоступен, считайте сведения непроверенными.'},
+ {title:'Что хранится на GitHub',sub:'Откройте файлы этой инструкции.',intro:'GitHub хранит файлы проекта и историю правок. Папку проекта с этой историей называют репозиторием.',tip:'В списке файлов найдите README.md с описанием и index.html с самой страницей. GitHub Pages показывает эту страницу по обычной ссылке.',link:['Посмотреть файлы на GitHub','']},
+ {title:'Что изменилось в программе',sub:'Сравните две версии одной кнопки.',intro:'Когда автор сохраняет набор изменений в истории проекта, получается коммит. Вот учебный пример для кнопки списка дел.',variants:[
+ ['Было','Добавить','Непонятно, что именно появится после нажатия.'],
+ ['Стало','Добавить дело','Поменялся только текст кнопки. Действие осталось прежним.']
+ ],tip:'Откройте историю этой инструкции. Выберите запись «Добавлены первые шаги и основы GitHub». В ней видны добавленные строки со знаком «+» и удалённые со знаком «−».',link:['Открыть историю на GitHub','/commits/main/']},
+ {title:'Как связаны Codex и GitHub',sub:'Разберите одну доработку от идеи до проверки.',intro:'В чате можно обсудить идею. Codex поможет изменить файлы и проверить программу. На GitHub можно сохранить проверенную версию и позже посмотреть правки.',prompt:'Хочу добавить поиск в список дел. Сначала объясни, какие файлы потребуется изменить и как я проверю результат. Пока ничего не меняй.',tip:'Сначала откройте в Codex копию проекта. После доработки проверьте поиск по двум разным словам. Публикация изменений на GitHub требует отдельного действия.',codex:true},
+ {title:'Что означают кнопки GitHub',sub:'Code, README, Commits, Issues и Pull requests.',intro:'Для знакомства достаточно открыть проект и посмотреть его файлы. Ничего сохранять или устанавливать не нужно.',glossary:[['Code','Файлы проекта.'],['README','Описание проекта и подсказки для начала работы.'],['Commits','История сохранённых изменений.'],['Issues','Вопросы, ошибки и задачи, если раздел включён.'],['Pull requests','Предложения внести изменения. Здесь можно обсудить и проверить правки до объединения с основной версией.']],tip:'Public означает, что проект доступен всем. В Private доступ ограничен. Не добавляйте в проект пароли и ключи.',link:['Урок GitHub на русском','https://docs.github.com/ru/get-started/using-github/hello-world']}
+]
+function renderLessons(){
+ $('.jump').innerHTML=groups.map(([id,name,im])=>'<a href="#'+id+'">'+icon(im)+name+'</a>').join('')
+ $('.lessons').innerHTML=groups.map(([id,name,im],g)=>'<section id="'+id+'" class="course" aria-labelledby="'+id+'-heading"><div class="coursehead">'+icon(im)+'<h2 id="'+id+'-heading">'+name+'</h2></div>'+lessons.slice(g*4,g*4+4).map((l,k)=>'<button class="lesson" data-lesson="'+(4*g+k)+'"><span><b>'+l.title+'</b><small>'+l.sub+'</small></span>'+icon('expand')+'</button>').join('')+'</section>').join('')
+}
+function lesson(n){
+ const d=lessons[n],g=Math.floor(n/4),k=n%4,extra=d.file?(ios?'На iPhone нажмите «+» рядом с сообщением и выберите файл или снимок.':'На Mac перетащите PDF в поле сообщения или нажмите «+» и выберите файл.'):''
+ let html='<p>'+d.intro+'</p>'
+ if(extra)html+='<p>'+extra+'</p>'
+ if(d.variants)html+='<div class="exercise"><div class="variants">'+d.variants.map(([v],i)=>'<button data-variant="'+i+'">'+v+'</button>').join('')+'</div><div aria-live="polite"><p class="demoText" id="prompt"></p><p class="hint" id="why"></p></div>'+(!g?copyButton():'')+'</div>'
+ if(d.prompt)html+='<div class="quote"><strong>'+(d.again?'Следующее сообщение':'Пример запроса')+'</strong><p id="prompt">'+d.prompt+'</p>'+copyButton()+'</div>'
+ if(d.glossary)html+='<dl>'+d.glossary.map(([a,b])=>'<dt><b>'+a+'</b></dt><dd style="margin:0 0 11px">'+b+'</dd>').join('')+'</dl>'
+ html+='<p>'+d.tip+'</p>'
+ if(d.link){
+  const [label,path]=d.link
+  html+='<a class="btn ghLink" target="_blank" rel="noopener noreferrer" href="'+(path.startsWith('https:')?path:repo+path)+'">'+label+'</a>'
+ }else if(d.again){
+  html+='<a class="btn" href="'+(ios?root+'open-app':'codex://launch')+'">Открыть ChatGPT</a>'
+ }else html+=launch(d.codex?6:0,true)
+ html+='<div class="next">'+(k?'<button class="previous" data-lesson="'+(n-1)+'">Назад</button>':'<span></span>')+(k<3?'<button data-lesson="'+(n+1)+'">Следующий урок</button>':'<button class="finish">Все темы</button>')+'</div>'
+ openBox(d.title,html)
+ $('#label').textContent=groups[g][1]+' · '+(k+1)+' из 4'
+ if(d.variants){
+  function pick(j){
+   $$('.variants button').forEach((el,i)=>el.setAttribute('aria-pressed',String(j===i)))
+   $('#prompt').textContent=d.variants[j][1];$('#why').textContent=d.variants[j][2]
+   if($('.copy'))$('.copy').innerHTML=icon('copy')+'Скопировать текст'
+  }
+  $$('.variants button').forEach((b,j)=>b.onclick=()=>pick(j))
+  pick(0)
+ }
+ if($('.copy'))bindCopy()
+}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-lesson]')
+ if(el)lesson(Number(el.dataset.lesson))
+ if(e.target.closest('.finish'))modal.close()
+})
+renderLessons()
 
 </script></body></html>
