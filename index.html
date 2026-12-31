@@ -306,6 +306,11 @@ dialog{background:#fffefa;color:#193634}.bar{color:var(--ink);background:#fffefa
 
 @media(max-width:600px){.hero h1{font-size:clamp(2.6rem,11.4vw,3.3rem)}.sectionTitle{font-size:1.75rem}}
 @media(max-width:370px){.sectionTitle{font-size:1.55rem;gap:6px}}
+
+@media(min-width:951px){.jump{grid-template-columns:1.04fr 1.24fr 1fr 1.14fr 1fr}.jump a:nth-child(n){gap:8px;font-size:clamp(1rem,1.33vw,1.19rem);padding:7px 3px}}
+@media(max-width:950px){.jump a:last-child{grid-column:1/-1;border-left:0;border-top:1px solid var(--rule);justify-content:center;padding-left:0;margin-top:3px}.jump a:last-child svg{display:block;width:21px}}
+.remoteGuide .steps{margin:12px 0}.remoteGuide .steps li{margin-bottom:8px}.remoteGuide .quote{margin:12px 0}.remoteGuide .remoteNote{padding:12px 16px;border-radius:12px;background:#fbecd9;color:#513313;line-height:1.42;margin-top:16px}
+.remoteGuide p{line-height:1.43}.remoteGuide .btn{margin-bottom:8px}
 </style></head>
 <body><header><div class="logo">Памятка</div><div class="device"><button class="help">Как открыть приложение?</button><div class="switch" aria-label="Устройство" role="group"><button id="mac">Mac</button><button id="ios">iPhone</button></div></div></header>
 <div class="hero"><div class="cover"><h1>Что умеет <span>ChatGPT?</span></h1><div class="firstSteps"><button type="button" class="vpnNotice" data-mini="vpn" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3.8 5.5V12q0 6 8.2 10 8.2-4 8.2-10V5.5Z"/><path d="M12 7v4m-3.1-1.6a4 4 0 1 0 6.2 0"/></svg><span>Сначала проверьте VPN в Happ</span><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 4 6 6-6 6"/></svg></button><button type="button" class="vpnNotice tryNow" data-mini="try" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4Z" fill="currentColor" stroke-linejoin="round"/></svg>Попробуйте сами</button></div><svg aria-hidden="true" class="devices" viewBox="0 0 760 408" xmlns="http://www.w3.org/2000/svg">
@@ -448,6 +453,7 @@ function example(i){
  if(miniCards[i])return navigateMini(miniCards[i])
  const d=data[i],step=ios&&i===6?'Если на iPhone нет Codex, откройте его на Mac. На телефоне можно начать с описания программы в чате.':d[7]
  openBox(d[0],'<p>'+d[5]+'</p><div class="quote"><strong>'+(i===1?'Что сказать':'Пример запроса')+'</strong><p id="prompt">'+d[6]+'</p>'+copyButton()+'</div><p>'+step+'</p>'+launch(i,true)+'<details><summary>Как вставить текст?</summary><p class="hint">'+(ios?'Удерживайте поле ввода и выберите «Вставить».':'Нажмите в поле ввода, затем нажмите Command + V.')+'</p></details>')
+ if(i===6)$('#modalTitle').insertAdjacentHTML('afterend','<button class="moreTopic" data-mini="remote">Как дать задание на Mac с iPhone?</button>')
  if(i===2)$('#modalTitle').insertAdjacentHTML('afterend','<button class="related" data-choice="handwriting">Прочитать записку от руки</button>')
  const extra={0:[4,'Как выбрать модель?'],1:[8,'Голос или диктовка?'],3:[9,'Чем работа отличается от Dot?'],4:[10,'Как дать поручение Dot?'],6:[13,'Как подключить GitHub?'],}[i]
  if(extra)body.insertAdjacentHTML('beforeend','<button class="moreTopic" data-lesson="'+extra[0]+'">'+extra[1]+'</button>')
@@ -565,6 +571,7 @@ const pageKeys=['start','history','files','sources','models','families','levels'
 const lessons=firstLessons.concat(moreLessons)
 function renderLessons(){
  $('.jump').innerHTML=groups.map(([id,name,im])=>'<a aria-haspopup="dialog" href="#'+id+'">'+icon(im)+name+'</a>').join('')
+ $('.jump').insertAdjacentHTML('beforeend','<a aria-haspopup="dialog" href="#remote">'+icon('phone')+'Mac с iPhone</a>')
  $('.lessons').innerHTML=groups.map(([id,name,im],g)=>'<section id="course-'+id+'" class="course" aria-labelledby="'+id+'-heading"><div class="coursehead">'+icon(im)+'<h2 id="'+id+'-heading">'+name+'</h2></div>'+lessons.slice(g*4,g*4+4).map((l,k)=>'<button class="lesson" data-lesson="'+(4*g+k)+'"><span><b>'+l.title+'</b><small>'+l.sub+'</small></span>'+icon('expand')+'</button>').join('')+'</section>').join('')
 }
 function limits(){
@@ -686,7 +693,7 @@ function showPractice(index){
  body.insertAdjacentHTML('afterbegin','<nav class="topicTabs practiceTabs" aria-label="Выберите пример">'+tabs+'</nav>')
  if(!voice)bindCopy()
 }
-const miniKeys=Object.keys(miniTopics).concat('vpn',practice.map(p=>p.key))
+const miniKeys=Object.keys(miniTopics).concat('vpn','remote','pair',practice.map(p=>p.key))
 function showVPN(){
  const manual=ios?'На iPhone нажмите значок Happ на экране «Домой».':'На Mac нажмите ⌘ и пробел, введите Happ и нажмите Return.'
  const guide='<p>Проверьте VPN на том устройстве, где будете пользоваться ChatGPT.</p>'+
@@ -698,7 +705,30 @@ function showVPN(){
  openBox('Как включить VPN?',guide)
  $('#label').textContent=ios?'Happ на iPhone':'Happ на MacBook'
 }
+function showRemote(setup){
+ const nav='<nav class="topicTabs mini" aria-label="Mac с iPhone"><button data-mini="remote"'+(!setup?' aria-current="page"':'')+'>С телефона</button><button data-mini="pair"'+(setup?' aria-current="page"':'')+'>Подключить</button></nav>'
+ const how='<p>Вы даёте задание с iPhone, а Codex работает с файлами на Mac. GitHub для этого не нужен.</p>'+
+ '<button class="moreTopic" data-mini="pair">В первый раз? Свяжите устройства →</button>'+
+ '<ol class="steps"><li>На iPhone откройте ChatGPT и выберите <b>Codex</b> или <b>Remote</b>.</li><li>Выберите свой MacBook. Откройте нужный проект и чат. Можно продолжить начатое на Mac.</li></ol>'+
+ '<div class="quote"><strong>Если в папке проекта есть письмо</strong><p id="prompt">Найди в этой папке файл «Письмо.pdf». Что от меня хотят и до какого числа? Покажи цитату. Если файла нет, скажи об этом. Ничего не меняй.</p>'+copyButton()+'</div>'+
+ '<p>Замените «Письмо.pdf» на имя своего файла. Ответ появится в этом чате. Подтверждайте только понятные Вам действия.</p>'
+ const pair='<p>Понадобятся MacBook и Ваш iPhone. Войдите в один и тот же аккаунт ChatGPT на обоих устройствах.</p>'+
+ '<ol class="steps"><li><b>На Mac</b> откройте приложение ChatGPT. В настройках выберите «Подключения» (Connections) → «Управление этим Mac» (Control this Mac).</li>'+
+ '<li>Нажмите Set up («Настроить») или Add («Добавить»). Подтвердите доступ. Появится QR-код.</li>'+
+ '<li><b>На iPhone</b> наведите камеру на код с экрана своего Mac. Откройте ссылку и завершите подключение в ChatGPT.</li></ol>'+
+ '<p>QR-код никому не пересылайте. Отключить телефон можно в разделе «Подключения» на Mac.</p>'
+ const note='<p class="remoteNote"><b>Перед уходом</b> оставьте MacBook на зарядке с открытой крышкой, интернетом и запущенным ChatGPT. Если Mac уснёт, связь прервётся.</p>'
+ const help='<details><summary>Если Mac не виден</summary><p>Разбудите Mac. В «Подключениях» проверьте разрешение на подключение и, если доступно, включите Keep this Mac awake, чтобы Mac не засыпал на зарядке.</p><p>Обновите ChatGPT на обоих устройствах. Проверьте аккаунт и рабочее пространство. Если пункта всё ещё нет, функция может быть пока недоступна.</p></details>'
+ const launchApp=setup&&!ios?'<a class="btn" href="codex://settings">Открыть настройки на Mac</a>':'<a class="btn" href="'+(ios?root+'open-app':'codex://launch')+'">Открыть ChatGPT</a>'
+ const more='<details><summary>Справка OpenAI</summary><a class="ghLink" target="_blank" rel="noopener noreferrer" href="https://learn.chatgpt.com/docs/remote-connections">Удалённое подключение</a></details>'
+ const next='<div class="next"><button class="finish">На главную</button>'+(setup?'<button data-mini="remote">Дать задание →</button>':'')+'</div>'
+ openBox(setup?'Как связать устройства':'Как дать задание с iPhone', '<div class="remoteGuide">'+(setup?pair:how)+note+launchApp+help+more+next+'</div>')
+ $('#label').textContent='Mac с iPhone'
+ body.insertAdjacentHTML('afterbegin',nav)
+ if(!setup)bindCopy()
+}
 function showMini(key){
+ if(key==='remote'||key==='pair')return showRemote(key==='pair')
  if(key==='vpn')return showVPN()
  const index=practice.findIndex(p=>p.key===key)
  if(index>=0)return showPractice(index)
@@ -760,7 +790,9 @@ document.addEventListener('click',e=>{
  if(mini)return navigateMini(mini.dataset.mini)
  const top=e.target.closest('.jump a')
  if(top && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey){
-  e.preventDefault();navigateTo(pageKeys.indexOf(top.hash.slice(1)));return
+  e.preventDefault()
+  if(top.hash==='#remote')return navigateMini('remote')
+  navigateTo(pageKeys.indexOf(top.hash.slice(1)));return
  }
  const el=e.target.closest('[data-lesson]')
  if(el)navigateTo(Number(el.dataset.lesson))
