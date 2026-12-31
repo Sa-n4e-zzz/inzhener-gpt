@@ -1,12 +1,14 @@
 # Что умеет ChatGPT
 
-[Открыть инструкцию для Mac и iPhone](https://sa-n4e-zzz.github.io/inzhener-gpt/?v=4)
+[Открыть инструкцию для Mac и iPhone](https://sa-n4e-zzz.github.io/inzhener-gpt/?v=5)
 
-В каждой карточке есть короткий пример. Его можно скопировать в ChatGPT или сказать вслух.
+Выберите задачу и скопируйте подходящий пример в ChatGPT. На странице можно открыть нужную тему сразу.
 
-- [С чего начать](https://sa-n4e-zzz.github.io/inzhener-gpt/?v=4#start). Как задать вопрос, найти разговор, приложить документ и проверить ответ.
-- [Модели и лимиты](https://sa-n4e-zzz.github.io/inzhener-gpt/?v=4#models). Выбор модели по задаче, уровни рассуждения и остаток на Plus.
-- [Голос и Dot](https://sa-n4e-zzz.github.io/inzhener-gpt/?v=4#dot). Разговор вслух, поручения и расписание.
-- [Codex и GitHub](https://sa-n4e-zzz.github.io/inzhener-gpt/?v=4#github). Работа с папкой на Mac или с проектом на GitHub, первая задача и проверка результата.
+- [Первый вопрос](https://sa-n4e-zzz.github.io/inzhener-gpt/?v=5#start)
+- [Выбор модели](https://sa-n4e-zzz.github.io/inzhener-gpt/?v=5#models) и [лимиты Plus](https://sa-n4e-zzz.github.io/inzhener-gpt/?v=5#limits)
+- [Сверка дат и сумм](https://sa-n4e-zzz.github.io/inzhener-gpt/?v=5#models/compare)
+- [Рукописный текст](https://sa-n4e-zzz.github.io/inzhener-gpt/?v=5#models/handwriting)
+- [Голосовой разговор](https://sa-n4e-zzz.github.io/inzhener-gpt/?v=5#dot) и [поручения Dot](https://sa-n4e-zzz.github.io/inzhener-gpt/?v=5#assign)
+- [Подключение GitHub к Codex](https://sa-n4e-zzz.github.io/inzhener-gpt/?v=5#github)
 
-В инструкции приведён учебный пример расхода лимита. Свой остаток смотрите в приложении в разделе «Настройки» → «Использование».
+Подбор модели даёт подсказку. Саму модель выберите в приложении. Свой остаток на Plus смотрите в разделе «Настройки» → «Использование».

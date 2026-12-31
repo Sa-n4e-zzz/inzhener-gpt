@@ -192,6 +192,33 @@ dialog::backdrop{background:#0b1c3e80;backdrop-filter:blur(4px)}body:has(dialog[
 @media(max-width:850px){.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:510px;margin-left:auto;margin-right:auto}.jump a{padding:8px 4px;line-height:1.25}.jump a svg{display:none}}
 @media(max-width:420px){.variants button{font-size:.95rem}.jump a{font-size:.98rem}.bar {font-size:.93rem}.exercise{padding:13px}.steps{padding-left:21px}}
 @media(max-width:350px){.variants:not(.tasks){flex-wrap:wrap}.variants:not(.tasks) button{min-width:77px}.variants.tasks{grid-template-columns:1fr}.exercise:has(.tasks) .demoText{font-size:1.12rem}}
+.topicTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;background:#edf2fc;border-radius:14px;margin:0 0 18px}
+.topicTabs button{color:#2c466e;font-weight:720;border-radius:11px;min-height:44px;font-size:1rem;padding:6px 4px;line-height:1.24}
+.topicTabs button[aria-current=page]{color:#fff;background:#1b50d7}
+.topicTabs button:hover:not([aria-current]){background:white}
+#label{display:flex;align-items:center;gap:8px;font-size:1.09rem}
+#label svg{width:24px;height:24px}
+.body .picker{margin:11px 0 14px}
+.picker .variants{background:white;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;display:grid}
+.picker .variants button{color:#244274;border:1px solid #d5e0f6;background:#f3f6fd;min-height:46px;font-size:1.02rem;padding:8px 6px}
+.picker .variants button[aria-pressed=true]{color:#143ea6;background:#e3edff;border:2px solid #1b50d7;padding:7px 5px}
+.picker .advice{background:#edf4ff;padding:17px 19px;border-radius:16px;margin-top:12px}
+.picker #adviceTitle{font-size:1.27rem;font-weight:800;letter-spacing:-.03em;color:#1643ad;line-height:1.23}
+.picker #why{margin:7px 0 0;font-size:1.065rem;line-height:1.43}
+.picker #prompt{border-top:1px solid #c9d9f6;padding-top:12px;margin:13px 0 0;font-size:1.065rem;line-height:1.45;user-select:all;-webkit-user-select:all}
+.picker .copy{margin:9px 0 -7px}
+.body .pickerHint{font-size:1.04rem;color:#425675;margin:4px 0 12px}
+.body .picker + #action .btn{margin-top:0}
+.body .lessonTip{font-size:1rem;color:#425675;line-height:1.48}
+.body #action+.lessonTip{margin-top:15px}
+.body .related{display:block;color:#1547bd;font-weight:730;font-size:1.02rem;min-height:44px;margin:12px 0 0;text-align:left}
+.body .related:hover{text-decoration:underline}
+.body .next{margin-top:12px;padding-top:8px}
+.body .btn{margin-top:15px}
+@media(min-width:710px){dialog:has(.picker){width:min(94vw,680px)}.picker .variants{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.topicTabs{margin-bottom:13px}.topicTabs button{font-size:.96rem;letter-spacing:-.025em}.topicTabs.wide{grid-template-columns:1fr 1fr}.body .pickerHint{font-size:1rem}.picker .advice{padding:15px}.picker #prompt,.picker #why{font-size:1rem}.picker .variants button{font-size:.98rem}.picker #adviceTitle{font-size:1.16rem}.body h2{margin-bottom:9px}}
+@media(max-width:405px){.topicTabs:not(.compact){grid-template-columns:1fr 1fr}.topicTabs.compact{gap:1px;padding:3px}.topicTabs.compact button{padding-inline:1px;font-size:.925rem}.bar{padding:9px 15px 7px}.body{padding-inline:15px}.picker .variants button{font-size:.94rem}.picker .variants{gap:6px}}
+@media(max-width:355px){.topicTabs.compact{grid-template-columns:1fr 1fr}.picker .variants button{font-size:.935rem}.body h2{font-size:1.45rem}}
 </style></head>
 <body><header><div class="logo">ChatGPT</div><div class="device"><button class="help">Как открыть приложение?</button><div class="switch" aria-label="Устройство" role="group"><button id="mac">Mac</button><button id="ios">iPhone</button></div></div></header>
 <div class="hero"><h1>Что умеет <span>ChatGPT?</span></h1><p>Нажмите «Пример», чтобы увидеть готовый вопрос, или сразу откройте приложение.</p><nav aria-label="Короткие уроки" class="jump"></nav></div>
@@ -219,7 +246,7 @@ const chat='codex://new?mode=chat',root='https://chatgpt.com/',home=root+'#nativ
 const data=[
 ['Чат','Спросить, перевести или написать письмо.','#e2ebff',chat,home,'Можно писать своими словами. Если ответ сложный, попросите объяснить проще.','Хочу съездить на выходные в незнакомый город. Спроси, куда я еду и что люблю, а потом предложи маршрут на один день.','Напишите вопрос внизу чата и отправьте. Уточнения можно задавать в том же разговоре.'],
 ['Голос','Поговорить с ChatGPT вслух.','#d9f6ec',chat,root+'voice','Говорите как по телефону. Можно перебить, переспросить или попросить говорить медленнее.','Давай поговорим об истории моего города. Сначала спроси, где я живу. Рассказывай по одному интересному факту.','В чате нажмите значок звуковых волн. Разрешите доступ к микрофону, если появится запрос.'],
-['Фото','Показать вещь и узнать, как она работает.','#fff0d6',chat,home,'Сфотографируйте, например, пульт или панель стиральной машины. Проверьте, чтобы надписи хорошо читались.','Как на этом пульте переключить телевизор на HDMI? Опиши кнопку и где она находится. Если надпись не видна, попроси другой снимок.','Нажмите «+» у поля сообщения, выберите снимок и задайте вопрос.'],
+['Фото','Разобрать почерк или показать предмет.','#fff0d6',chat,home,'Сфотографируйте, например, пульт или панель стиральной машины. Проверьте, чтобы надписи хорошо читались.','Как на этом пульте переключить телевизор на HDMI? Опиши кнопку и где она находится. Если надпись не видна, попроси другой снимок.','Нажмите «+» у поля сообщения, выберите снимок и задайте вопрос.'],
 ['Работа','Подготовить документ, таблицу или презентацию.','#eee8ff','codex://new?mode=work',root+'?mode=work','Попросите подготовить готовый файл. Можно приложить свои записи или начать с описания.','Сделай таблицу расходов на поездку. Добавь дорогу, жильё и питание. Оставь цены пустыми и добавь формулу общей суммы.','Выберите Work или «Работа», если видите такую вкладку. Если чат и работа объединены, просто напишите задачу.'],
 ['Dot','Дать поручение и вернуться за результатом позже.','#ffe7e6','codex://dots',root+'dots','Dot может продолжать работу, когда Вы закрыли приложение. Начните с небольшого поручения.','Подбери три музея в Казани для посещения в субботу. Проверь расписание на официальных сайтах. Оставь ссылки и цены. Ничего не бронируй.','При первом запуске настройте помощника. Напишите поручение, а за результатом вернитесь в Dot.'],
 ['Плагины','Подключить календарь, почту и другие сервисы.','#dff2ff','codex://launch',root+'plugins','Плагин добавляет инструменты в ChatGPT. Например, после подключения календаря можно задать вопрос о встречах.','Посмотри в моём календаре, когда завтра есть свободный час после обеда. Ничего не меняй.','Выберите «Плагины», найдите нужный сервис и прочитайте, какой доступ он запрашивает. Для обычного вопроса ничего подключать не нужно.'],
@@ -254,6 +281,7 @@ function help(){
 function example(i){
  const d=data[i],step=ios&&i===6?'Если на iPhone нет Codex, откройте его на Mac. На телефоне можно начать с описания программы в чате.':d[7]
  openBox(d[0],'<p>'+d[5]+'</p><div class="quote"><strong>'+(i===7?'Текст для настроек':i===1?'Что сказать':'Пример запроса')+'</strong><p id="prompt">'+d[6]+'</p>'+copyButton()+'</div><p>'+step+'</p>'+launch(i,true)+'<details><summary>Как вставить текст?</summary><p class="hint">'+(ios?'Удерживайте поле ввода и выберите «Вставить».':'Нажмите в поле ввода, затем нажмите Command + V.')+'</p></details>')
+ if(i===2)$('#modalTitle').insertAdjacentHTML('afterend','<button class="related" data-choice="handwriting">Прочитать записку от руки</button>')
  const extra={0:[4,'Как выбрать модель?'],1:[8,'Голос или диктовка?'],3:[9,'Чем работа отличается от Dot?'],4:[10,'Как дать поручение Dot?'],6:[13,'Как подключить GitHub?'],7:[7,'Сколько осталось на Plus?']}[i]
  if(extra)body.insertAdjacentHTML('beforeend','<button class="moreTopic" data-lesson="'+extra[0]+'">'+extra[1]+'</button>')
  bindCopy()
@@ -261,9 +289,9 @@ function example(i){
 function copyButton(){return '<button class="copy" aria-live="polite">'+icon('copy')+'Скопировать текст</button>'}
 function bindCopy(){
  $('.copy').onclick=async e=>{
- const b=e.currentTarget,p=$('#prompt');let ok=false
- try{await navigator.clipboard.writeText(p.textContent);ok=true}catch{const sel=getSelection(),r=document.createRange();r.selectNodeContents(p);sel.removeAllRanges();sel.addRange(r);try{ok=document.execCommand('copy')}catch{}}
- b.textContent=ok?'Текст скопирован':'Выделите текст и скопируйте вручную'
+ const b=e.currentTarget,p=$('#prompt'),text=p.textContent;let ok=false
+ try{await navigator.clipboard.writeText(text);ok=true}catch{if(!p.isConnected||p.textContent!==text)return;const sel=getSelection(),r=document.createRange();r.selectNodeContents(p);sel.removeAllRanges();sel.addRange(r);try{ok=document.execCommand('copy')}catch{}}
+ if(!p.isConnected||p.textContent!==text)return; b.textContent=ok?'Текст скопирован':'Выделите текст и скопируйте вручную'
  }
 }
 document.addEventListener('click',e=>{
@@ -296,6 +324,7 @@ const groups=[
  ['github','Codex и GitHub','branch']
 ]
 const refs={
+ photos:['Чтение текста на фотографиях','https://help.openai.com/ru-ru/articles/8400551'],
  models:['Выбор модели','https://help.openai.com/ru-ru/articles/20001354'],
  usage:['Лимиты Plus','https://help.openai.com/ru-ru/articles/6950777'],
  work:['Модели в ChatGPT и Codex','https://help.openai.com/ru-ru/articles/20001275'],
@@ -306,10 +335,10 @@ const refs={
  search:['Поиск в интернете','https://help.openai.com/ru-ru/articles/9237897']
 }
 const moreLessons=[
- {title:'Какую модель выбрать',sub:'Выберите задачу и получите подсказку.',intro:'Для начала оставьте Default и Instant. Чтобы подобрать вариант для конкретного дела, выберите задачу ниже.',chooser:true,tip:'В чате нажмите название модели у поля ввода. В меню над ползунком можно выбрать конкретную модель. Подсказка на этой странице ничего в приложении не меняет.',refs:['models','work']},
- {title:'Что значат Sol, Astra, Luna и Terra',sub:'Как читать названия в меню ChatGPT.',intro:'В названии GPT-6.2 Sol число 6.2 означает версию, а Sol обозначает семейство моделей.',items:[
+ {title:'Какую модель выбрать',sub:'Выберите задачу и получите подсказку.',intro:'Для обычных дел начните с Sol. Выберите задачу, чтобы увидеть пример.',chooser:true,tip:'В чате нажмите на название модели у поля ввода. Выберите модель и уровень вручную. Здесь показана рекомендация.',refs:['models','work','photos']},
+ {title:'Что значат Sol, Astra, Luna и Terra',sub:'Как читать названия в меню ChatGPT.',intro:'Sol и Astra называют модели. Instant, Medium и High показывают, сколько времени модель может потратить на ответ. В названии GPT-6.2 Sol число 6.2 означает версию.',items:[
  ['GPT-6.2 Sol','Повседневный выбор. Сравнить два варианта, спланировать поездку, разобраться с настройками. В отдельной вкладке «Чат» может называться GPT-6.2.'],
- ['GPT-6.3 Astra','Сложные задачи. Сопоставить несколько отчётов или найти причину ошибки в программе. Если видите только GPT-6.2 Astra, она тоже подходит.'],
+ ['GPT-6.3 Astra','Для сложного разбора. Например, выяснить, почему расходятся расчёты с учётом нескольких поправок, или найти причину ошибки в программе. Если видите только GPT-6.2 Astra, она тоже подходит.'],
  ['GPT-6 Luna','Быстрые простые вопросы. Перевести фразу или придумать заголовок.'],
  ['GPT-6.1 Terra','Если есть в меню, подойдёт для повседневных задач, например пересказать статью или объяснить снимок экрана.']
  ],tip:'Список зависит от аккаунта и приложения. Если «Чат» и «Работа» разделены, поищите Astra в «Работе» или Codex.',refs:['models','work']},
@@ -351,47 +380,79 @@ const moreLessons=[
  ],tip:'Сохранение на GitHub и выпуск для пользователей зависят от настроек проекта. Уточните у Codex, что уже сохранено и что произойдёт при отправке изменений.',again:true,refs:['cloud']}
 ]
 const suggestions=[
- ['Вопрос или письмо','Instant','Оставьте Default. Если выбираете вручную, попробуйте GPT-6.2 Sol или GPT-6 Luna.','Переведи эту фразу и предложи более вежливый вариант.'],
- ['План или таблица','GPT-6.2 Sol · Medium','Полезно, когда надо выполнить несколько связанных шагов. Для простой таблицы можно начать с Instant.','Сравни три предложения, учти доставку и покажи расчёт общей суммы.'],
- ['Несколько документов','GPT-6.3 Astra · High','Для сложных сопоставлений. Если задача сводится к пересказу одной страницы, начните с Sol.','Сверь даты и суммы в этих трёх документах. Для каждого расхождения укажи файл и страницу.'],
- ['Программа','Codex · GPT-6.3 Astra','Для обычной правки начните с Medium. Для трудной ошибки в нескольких файлах попробуйте High.','Найди причину ошибки, покажи исправление и проверь, что оно работает.']
+ {key:'question',label:'Вопрос или письмо',result:'GPT-6.2 Sol · Instant',reason:'Начните с быстрого ответа. Для короткого вопроса можно оставить и Default с Instant.',sample:'Помоги вежливо перенести встречу на пятницу. Напиши два коротких варианта.'},
+ {key:'plan',label:'План или таблица',result:'GPT-6.2 Sol · Medium',reason:'Если нужно посчитать доставку, скидки и итог, дайте модели время на несколько шагов. Для простого списка хватит Instant.',sample:'Сравни три предложения в таблице. Отдельно покажи цену, скидку, доставку и итог. Если цена не указана, оставь ячейку пустой.'},
+ {key:'compare',label:'Даты и суммы',result:'GPT-6.2 Sol · Instant',reason:'Для прямой сверки начните с Sol. Прикрепите оба документа. Если нужно пересчитать много строк, попробуйте Medium.',sample:'Сверь даты и суммы в этих двух документах. Покажи рядом значения, названия файлов и страницы. Отметь расхождения и отдельно укажи, что не удалось прочитать.'},
+ {key:'handwriting',label:'Рукописный текст',result:'GPT-6.2 Sol · Instant',reason:'Снимите лист прямо, при хорошем свете. Прикрепите фото через «+». Неразборчивую строку лучше переснять крупно. Сверьте имена и цифры с оригиналом.',sample:'Перепечатай записку построчно, сохрани даты и числа. Ничего не исправляй. Где не уверен, напиши [неразборчиво]. Укажи, какие строки переснять.'},
+ {key:'conflict',label:'Почему не сходится',result:'GPT-6.3 Astra · Medium',reason:'Если суммы расходятся из-за разных условий и поправок, попросите восстановить расчёт. High стоит попробовать, если остаются сложные противоречия.',sample:'Разбери, почему итог в счёте отличается от сметы. Проверь скидки, доставку и поздние поправки. Покажи расчёт со ссылками на строки. Отдели факты от догадок.'},
+ {key:'code',label:'Программа',result:'Codex · GPT-6.2 Sol · Medium',reason:'Для небольшой правки начните с Sol. Если причина ошибки скрыта в нескольких связанных частях программы, попробуйте Astra.',sample:'Увеличь шрифт в списке дел. Проверь, что длинные названия помещаются и кнопки работают. Покажи, что изменилось.',action:6}
 ]
+const tabs=[
+ ['Вопрос','История','Файлы','Проверка'],
+ ['Подбор','Модели','Уровни','Лимиты'],
+ ['Голос','Выбор','Задача Dot','Пауза'],
+ ['Проект','Подключение','Задача','Проверка']
+]
+const pageKeys=['start','history','files','sources','models','families','levels','limits','dot','choose','assign','pause','project','github','task','check']
+
 const lessons=firstLessons.concat(moreLessons)
 function renderLessons(){
- $('.jump').innerHTML=groups.map(([id,name,im])=>'<a href="#'+id+'">'+icon(im)+name+'</a>').join('')
- $('.lessons').innerHTML=groups.map(([id,name,im],g)=>'<section id="'+id+'" class="course" aria-labelledby="'+id+'-heading"><div class="coursehead">'+icon(im)+'<h2 id="'+id+'-heading">'+name+'</h2></div>'+lessons.slice(g*4,g*4+4).map((l,k)=>'<button class="lesson" data-lesson="'+(4*g+k)+'"><span><b>'+l.title+'</b><small>'+l.sub+'</small></span>'+icon('expand')+'</button>').join('')+'</section>').join('')
+ $('.jump').innerHTML=groups.map(([id,name,im])=>'<a aria-haspopup="dialog" href="#'+id+'">'+icon(im)+name+'</a>').join('')
+ $('.lessons').innerHTML=groups.map(([id,name,im],g)=>'<section id="course-'+id+'" class="course" aria-labelledby="'+id+'-heading"><div class="coursehead">'+icon(im)+'<h2 id="'+id+'-heading">'+name+'</h2></div>'+lessons.slice(g*4,g*4+4).map((l,k)=>'<button class="lesson" data-lesson="'+(4*g+k)+'"><span><b>'+l.title+'</b><small>'+l.sub+'</small></span>'+icon('expand')+'</button>').join('')+'</section>').join('')
 }
 function limits(){
  return '<div class="meter"><b>Пример остатка на Plus</b><div>За 5 часов <strong>0 %</strong></div><div class="rail"></div><div>За неделю <strong>60 %</strong></div><div class="rail"><i></i></div><p>В этом примере нужно дождаться обновления пятичасового лимита. Недельный остаток сохранится. Для работы нужен запас по обоим лимитам.</p></div>'+
  '<p><b>Что расходует лимит?</b> На Plus постепенно вводят общий лимит. При таком учёте обычный текстовый ответ Instant его не расходует. Более глубокие рассуждения, голос, создание картинок и задачи Codex расходуют. Задания, которые Dot запускает в Work или Codex, тоже учитываются.</p><p>Если для голоса или другой функции показан отдельный срок, ориентируйтесь на него.</p>'
 }
-function lesson(n){
- const d=lessons[n],g=Math.floor(n/4),k=n%4,extra=d.file?(ios?'На iPhone нажмите «+» рядом с сообщением и выберите файл или снимок.':'На Mac перетащите PDF в поле сообщения или нажмите «+» и выберите файл.'):''
- let html='<p>'+d.intro+'</p>'
+function tabBar(n){
+ const g=Math.floor(n/4)
+ return '<nav class="topicTabs '+(g===1?'compact':g===3?'wide':'')+'" aria-label="Темы раздела">'+tabs[g].map((t,j)=>'<button data-lesson="'+(4*g+j)+'"'+(n===4*g+j?' aria-current="page"':'')+'>'+t+'</button>').join('')+'</nav>'
+}
+function pickerHTML(){
+ return '<div class="picker"><div class="variants" role="group" aria-label="Выберите задачу">'+suggestions.map((s,i)=>'<button data-choice="'+s.key+'">'+s.label+'</button>').join('')+'</div><div class="advice"><div aria-live="polite"><p id="adviceTitle"></p><p id="why"></p><p id="prompt"></p></div>'+copyButton()+'</div></div>'
+}
+function updateAdvice(index){
+ const current=suggestions[index]||suggestions[0]
+ $$('.picker button[data-choice]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.choice===current.key)))
+ $('#adviceTitle').textContent=current.result
+ $('#why').textContent=current.reason
+ $('#prompt').textContent=current.sample
+ $('#action').innerHTML=launch(current.action||0,true)
+ $('.picker .copy').innerHTML=icon('copy')+'Скопировать текст'
+}
+function lesson(n,choice=0){
+ const d=lessons[n],g=Math.floor(n/4),k=n%4
+ const extra=d.file?(ios?'На iPhone нажмите «+» рядом с сообщением и выберите файл или снимок.':'На Mac перетащите PDF в поле сообщения или нажмите «+» и выберите файл.'):''
+ let html='<p'+(d.chooser?' class="pickerHint"':'')+'>'+d.intro+'</p>'
  if(extra)html+='<p>'+extra+'</p>'
  if(d.items)html+='<dl class="defs">'+d.items.map(([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>').join('')+'</dl>'
  if(d.steps)html+='<ol class="steps">'+d.steps.map(s=>'<li>'+s+'</li>').join('')+'</ol>'
  if(d.usage)html+=limits()
- const choices=d.chooser?suggestions:d.choices||d.variants
- if(choices)html+='<div class="exercise"><div class="variants'+(d.chooser?' tasks':'')+'">'+choices.map(([v],i)=>'<button data-variant="'+i+'">'+v+'</button>').join('')+'</div><div aria-live="polite"><p class="demoText" id="prompt"></p><p class="hint" id="why"></p><p id="sample"></p></div>'+(!d.chooser&&!d.noCopy?copyButton():'')+'</div>'
+ if(d.chooser)html+=pickerHTML()
+ const choices=d.choices||d.variants
+ if(choices)html+='<div class="exercise"><div class="variants">'+choices.map(([v],i)=>'<button data-variant="'+i+'">'+v+'</button>').join('')+'</div><div aria-live="polite"><p class="demoText" id="prompt"></p><p class="hint" id="why"></p></div>'+(!d.noCopy?copyButton():'')+'</div>'
  if(d.prompt)html+='<div class="quote"><strong>'+(d.caption||(d.again?'Следующее сообщение':'Пример запроса'))+'</strong><p id="prompt">'+d.prompt+'</p>'+copyButton()+'</div>'
- html+='<p>'+d.tip+'</p><div id="action"></div>'
+ if(d.chooser)html+='<div id="action"></div><p class="lessonTip">'+d.tip+'</p>'
+ else html+='<p>'+d.tip+'</p><div id="action"></div>'
+ if(d.file)html+='<button class="related" data-choice="handwriting">Как прочитать рукописный текст?</button><button class="related" data-choice="compare">Как сверить два документа?</button>'
  if(d.refs)html+='<details><summary>Справка OpenAI</summary>'+d.refs.map(key=>'<a class="ghLink" target="_blank" rel="noopener noreferrer" href="'+refs[key][1]+'">'+refs[key][0]+'</a>').join('')+'</details>'
- html+='<div class="next">'+(k?'<button class="previous" data-lesson="'+(n-1)+'">Назад</button>':'<span></span>')+(k<3?'<button data-lesson="'+(n+1)+'">Следующий урок</button>':'<button class="finish">Все темы</button>')+'</div>'
+ html+='<div class="next">'+(k?'<button class="previous" data-lesson="'+(n-1)+'">Назад</button>':'<button class="finish">На главную</button>')+(k<3?'<button data-lesson="'+(n+1)+'">'+tabs[g][k+1]+'</button>':'<button class="finish">На главную</button>')+'</div>'
  openBox(d.title,html)
- $('#label').textContent=groups[g][1]+' · '+(k+1)+' из 4'
+ $('#label').innerHTML=icon(groups[g][2])+groups[g][1]
+ body.insertAdjacentHTML('afterbegin',tabBar(n))
+ modal.scrollTop=0
  function action(j){
   if(d.action==='usage')return '<a class="btn" href="'+(ios?root+'settings':'codex://settings')+'">Открыть настройки</a>'
   if(d.again)return '<a class="btn" href="'+(ios?root+'open-app':'codex://launch')+'">Открыть ChatGPT</a>'
-  const i=d.chooser?(j===3?6:0):d.choices?d.choices[j][3]:({voice:1,dot:4,code:6}[d.action]||0)
+  const i=d.choices?d.choices[j][3]:({voice:1,dot:4,code:6}[d.action]||0)
   return launch(i,true)
  }
- $('#action').innerHTML=action(0)
+ if(d.chooser)updateAdvice(choice)
+ else $('#action').innerHTML=action(0)
  if(choices){
   function pick(j){
    $$('.variants button').forEach((el,i)=>el.setAttribute('aria-pressed',String(j===i)))
    $('#prompt').textContent=choices[j][1];$('#why').textContent=choices[j][2]
-   if(d.chooser)$('#sample').textContent='«'+choices[j][3]+'»'
    $('#action').innerHTML=action(j)
    if($('.copy'))$('.copy').innerHTML=icon('copy')+'Скопировать текст'
   }
@@ -400,11 +461,54 @@ function lesson(n){
  }
  if($('.copy'))bindCopy()
 }
+let urlTimer
+function syncGuideURL(hash){
+ clearTimeout(urlTimer)
+ if(location.hash===hash)return
+ const inLesson=pageKeys.includes(location.hash.slice(1).split('/')[0])
+ if(!hash){
+  if(inLesson)history.replaceState(null,'',location.pathname+location.search)
+  return
+ }
+ if(!inLesson){
+  history.pushState({guide:true},'',hash)
+  return
+ }
+ // Save the last choice after a burst of taps. The content changes immediately.
+ urlTimer=setTimeout(()=>{
+  if(modal.open)history.replaceState({guide:true},'',hash)
+ },140)
+}
+function readGuide(){
+ clearTimeout(urlTimer)
+ const [key,chosen]=location.hash.slice(1).split('/')
+ const n=pageKeys.indexOf(key)
+ if(n<0){if(modal.open)modal.close();return}
+ lesson(n,Math.max(0,suggestions.findIndex(row=>row.key===chosen)))
+}
+function navigateTo(n,key=''){
+ const hash='#'+pageKeys[n]+(key?'/'+key:'')
+ syncGuideURL(hash)
+ if(n===4 && $('.picker') && modal.open){
+  updateAdvice(Math.max(0,suggestions.findIndex(row=>row.key===key)))
+ }else lesson(n,Math.max(0,suggestions.findIndex(row=>row.key===key)))
+}
 document.addEventListener('click',e=>{
+ const top=e.target.closest('.jump a')
+ if(top && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey){
+  e.preventDefault();navigateTo(pageKeys.indexOf(top.hash.slice(1)));return
+ }
  const el=e.target.closest('[data-lesson]')
- if(el)lesson(Number(el.dataset.lesson))
+ if(el)navigateTo(Number(el.dataset.lesson))
+ const choice=e.target.closest('[data-choice]')
+ if(choice)navigateTo(4,choice.dataset.choice)
  if(e.target.closest('.finish'))modal.close()
 })
+modal.addEventListener('close',()=>{
+ if(!modal.open)syncGuideURL('')
+})
+window.addEventListener('hashchange',readGuide)
 renderLessons()
+if(location.hash)readGuide()
 
 </script></body></html>
