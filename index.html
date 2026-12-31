@@ -219,9 +219,9 @@ dialog::backdrop{background:#0b1c3e80;backdrop-filter:blur(4px)}body:has(dialog[
 @media(max-width:560px){.topicTabs{margin-bottom:13px}.topicTabs button{font-size:.96rem;letter-spacing:-.025em}.topicTabs.wide{grid-template-columns:1fr 1fr}.body .pickerHint{font-size:1rem}.picker .advice{padding:15px}.picker #prompt,.picker #why{font-size:1rem}.picker .variants button{font-size:.98rem}.picker #adviceTitle{font-size:1.16rem}.body h2{margin-bottom:9px}}
 @media(max-width:405px){.topicTabs:not(.compact){grid-template-columns:1fr 1fr}.topicTabs.compact{gap:1px;padding:3px}.topicTabs.compact button{padding-inline:1px;font-size:.925rem}.bar{padding:9px 15px 7px}.body{padding-inline:15px}.picker .variants button{font-size:.94rem}.picker .variants{gap:6px}}
 @media(max-width:355px){.topicTabs.compact{grid-template-columns:1fr 1fr}.picker .variants button{font-size:.935rem}.body h2{font-size:1.45rem}}
-</style></head>
+.topicTabs.mini{grid-template-columns:1fr 1fr}.body:has(.mini) summary{min-height:44px;display:list-item;padding:9px 0}.body:has(.mini) details{margin-top:5px}.body:has(.mini) .quote{margin:14px 0}.body:has(.mini) .btn{margin-top:14px}</style></head>
 <body><header><div class="logo">ChatGPT</div><div class="device"><button class="help">Как открыть приложение?</button><div class="switch" aria-label="Устройство" role="group"><button id="mac">Mac</button><button id="ios">iPhone</button></div></div></header>
-<div class="hero"><h1>Что умеет <span>ChatGPT?</span></h1><p>Нажмите «Пример», чтобы увидеть готовый вопрос, или сразу откройте приложение.</p><nav aria-label="Короткие уроки" class="jump"></nav></div>
+<div class="hero"><h1>Что умеет <span>ChatGPT?</span></h1><p>Нажмите на картинку, чтобы увидеть пример, или сразу откройте приложение.</p><nav aria-label="Короткие уроки" class="jump"></nav></div>
 <main aria-label="Возможности ChatGPT"></main>
 <div class="lessons"></div>
 <footer><p id="note"></p><button class="help">Как открыть приложение?</button></footer>
@@ -249,9 +249,9 @@ const data=[
 ['Фото','Разобрать почерк или показать предмет.','#fff0d6',chat,home,'Сфотографируйте, например, пульт или панель стиральной машины. Проверьте, чтобы надписи хорошо читались.','Как на этом пульте переключить телевизор на HDMI? Опиши кнопку и где она находится. Если надпись не видна, попроси другой снимок.','Нажмите «+» у поля сообщения, выберите снимок и задайте вопрос.'],
 ['Работа','Подготовить документ, таблицу или презентацию.','#eee8ff','codex://new?mode=work',root+'?mode=work','Попросите подготовить готовый файл. Можно приложить свои записи или начать с описания.','Сделай таблицу расходов на поездку. Добавь дорогу, жильё и питание. Оставь цены пустыми и добавь формулу общей суммы.','Выберите Work или «Работа», если видите такую вкладку. Если чат и работа объединены, просто напишите задачу.'],
 ['Dot','Дать поручение и вернуться за результатом позже.','#ffe7e6','codex://dots',root+'dots','Dot может продолжать работу, когда Вы закрыли приложение. Начните с небольшого поручения.','Подбери три музея в Казани для посещения в субботу. Проверь расписание на официальных сайтах. Оставь ссылки и цены. Ничего не бронируй.','При первом запуске настройте помощника. Напишите поручение, а за результатом вернитесь в Dot.'],
-['Плагины','Подключить календарь, почту и другие сервисы.','#dff2ff','codex://launch',root+'plugins','Плагин добавляет инструменты в ChatGPT. Например, после подключения календаря можно задать вопрос о встречах.','Посмотри в моём календаре, когда завтра есть свободный час после обеда. Ничего не меняй.','Выберите «Плагины», найдите нужный сервис и прочитайте, какой доступ он запрашивает. Для обычного вопроса ничего подключать не нужно.'],
+['Плагины','Найти навыки или подключить календарь.','#dff2ff','codex://launch',root+'plugins','Плагин добавляет инструменты в ChatGPT. Например, после подключения календаря можно задать вопрос о встречах.','Посмотри в моём календаре, когда завтра есть свободный час после обеда. Ничего не меняй.','Выберите «Плагины», найдите нужный сервис и прочитайте, какой доступ он запрашивает. Для обычного вопроса ничего подключать не нужно.'],
 ['Codex','Создать или доработать программу.','#eeeaff','codex://new?mode=codex',root+'?mode=codex','Объясните, что должна делать программа. Для первого опыта подойдёт простой список дел.','Сделай список дел с крупными кнопками. Хочу добавлять дела, отмечать выполненные и видеть их после перезапуска. Сначала покажи план.','На Mac откройте отдельную папку для новой программы. Существующую программу лучше проверять на копии.'],
-['Настройки','Выбрать, как ChatGPT будет отвечать.','#fff0e3','codex://settings',root+'settings/personalization','В пользовательских инструкциях можно указать, как к Вам обращаться и насколько подробно всё объяснять.','Обращайтесь ко мне на «Вы». Отвечайте по-русски. Начните с короткого ответа. Если я спрашиваю, куда нажать, объясняйте по одному шагу.','В настройках найдите «Персонализация» или «Настроить ChatGPT». Вставьте текст в пользовательские инструкции и сохраните.']
+['Настройки','Рассказать о себе и выбрать стиль ответа.','#fff0e3','codex://settings',root+'settings/personalization','В пользовательских инструкциях можно указать, как к Вам обращаться и насколько подробно всё объяснять.','Обращайтесь ко мне на «Вы». Отвечайте по-русски. Начните с короткого ответа. Если я спрашиваю, куда нажать, объясняйте по одному шагу.','В настройках найдите «Персонализация» или «Настроить ChatGPT». Вставьте текст в пользовательские инструкции и сохраните.']
 ]
 let ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
 const modal=$('dialog'),body=$('.body')
@@ -264,9 +264,11 @@ function launch(i,inside=false){
  (!ios&&i===5?'В ChatGPT':i===2||(!ios&&i===1)?'В чат':'Открыть')
  return '<a class="btn" aria-label="'+label+' · '+d[0]+'" href="'+d[ios?4:3]+'">'+label+'</a>'
 }
+const miniCards={5:'skills',7:'about'}
+function demoLabel(i){return i===5?'Навыки':i===7?'Обо мне':'Пример'}
 function draw(){
  $('#mac').setAttribute('aria-pressed',String(!ios));$('#ios').setAttribute('aria-pressed',String(ios))
- $('main').innerHTML=data.map(([title,desc,color],i)=>'<article style="--pale:'+color+'"><button class="preview" data-demo="'+i+'" aria-label="Как пользоваться разделом '+title+'"><span class="illustration">'+art(i)+'</span><span class="title">'+title+'</span><span class="desc">'+desc+'</span></button><div class="actions">'+launch(i)+'<button data-demo="'+i+'" class="example" aria-label="Пример для раздела '+title+'">Пример</button></div></article>').join('')
+ $('main').innerHTML=data.map(([title,desc,color],i)=>'<article style="--pale:'+color+'"><button class="preview" data-demo="'+i+'" aria-label="Как пользоваться разделом '+title+'"><span class="illustration">'+art(i)+'</span><span class="title">'+title+'</span><span class="desc">'+desc+'</span></button><div class="actions">'+launch(i)+'<button data-demo="'+i+'" class="example" aria-label="'+demoLabel(i)+' · '+title+'">'+demoLabel(i)+'</button></div></article>').join('')
  $('#note').textContent=ios?'Если iPhone открыл Safari, нажмите «Открыть» в баннере ChatGPT, если он появился.':'Для голоса нажмите звуковые волны в чате, для фото нажмите «+». Плагины выберите в меню приложения.'
 }
 function openBox(title,html){
@@ -279,10 +281,11 @@ function help(){
  openBox('Как открыть приложение?',(ios?'<p>Нажмите кнопку под нужным разделом. Если iPhone предложит открыть ChatGPT, подтвердите.</p><p>Если открылась страница в Safari, удерживайте кнопку ссылки и выберите «Открыть в ChatGPT», если такой пункт есть. Или нажмите значок ChatGPT на телефоне.</p>':'<p>Используйте приложение ChatGPT с режимами чата, работы и Codex. Когда Safari спросит, открыть ли ChatGPT, нажмите «Разрешить».</p><p>Если кнопка не сработала, нажмите Command и пробел, введите ChatGPT и нажмите Return.</p>')+'<p class="hint">Для начала откройте «Чат». Если нужного раздела нет в Вашей версии, задайте вопрос прямо в чате.</p>'+launch(0,true))
 }
 function example(i){
+ if(miniCards[i])return navigateMini(miniCards[i])
  const d=data[i],step=ios&&i===6?'Если на iPhone нет Codex, откройте его на Mac. На телефоне можно начать с описания программы в чате.':d[7]
- openBox(d[0],'<p>'+d[5]+'</p><div class="quote"><strong>'+(i===7?'Текст для настроек':i===1?'Что сказать':'Пример запроса')+'</strong><p id="prompt">'+d[6]+'</p>'+copyButton()+'</div><p>'+step+'</p>'+launch(i,true)+'<details><summary>Как вставить текст?</summary><p class="hint">'+(ios?'Удерживайте поле ввода и выберите «Вставить».':'Нажмите в поле ввода, затем нажмите Command + V.')+'</p></details>')
+ openBox(d[0],'<p>'+d[5]+'</p><div class="quote"><strong>'+(i===1?'Что сказать':'Пример запроса')+'</strong><p id="prompt">'+d[6]+'</p>'+copyButton()+'</div><p>'+step+'</p>'+launch(i,true)+'<details><summary>Как вставить текст?</summary><p class="hint">'+(ios?'Удерживайте поле ввода и выберите «Вставить».':'Нажмите в поле ввода, затем нажмите Command + V.')+'</p></details>')
  if(i===2)$('#modalTitle').insertAdjacentHTML('afterend','<button class="related" data-choice="handwriting">Прочитать записку от руки</button>')
- const extra={0:[4,'Как выбрать модель?'],1:[8,'Голос или диктовка?'],3:[9,'Чем работа отличается от Dot?'],4:[10,'Как дать поручение Dot?'],6:[13,'Как подключить GitHub?'],7:[7,'Сколько осталось на Plus?']}[i]
+ const extra={0:[4,'Как выбрать модель?'],1:[8,'Голос или диктовка?'],3:[9,'Чем работа отличается от Dot?'],4:[10,'Как дать поручение Dot?'],6:[13,'Как подключить GitHub?'],}[i]
  if(extra)body.insertAdjacentHTML('beforeend','<button class="moreTopic" data-lesson="'+extra[0]+'">'+extra[1]+'</button>')
  bindCopy()
 }
@@ -461,11 +464,63 @@ function lesson(n,choice=0){
  }
  if($('.copy'))bindCopy()
 }
+const miniTopics={
+ about:{
+  tab:'Обо мне',title:'Как настроить ответы?',card:7,
+  intro:'Скопируйте текст в настройки ChatGPT.',
+  caption:'Текст для настроек',
+  prompt:'Я пользуюсь MacBook и iPhone. Обращайтесь ко мне на «Вы». Отвечайте коротко, по-русски. Объясняйте по одному шагу и ждите моего «готово».',
+  get step(){return ios?'В настройках выберите «Настроить ChatGPT». Вставьте текст в «Пользовательские инструкции» и сохраните.':'В настройках выберите «Персонализация» → «Пользовательские инструкции» → ChatGPT. Вставьте текст и нажмите «Сохранить».'},
+  action:7,label:'Открыть настройки',ref:'8096356'
+ },
+ memory:{
+  tab:'Память',title:'Что ChatGPT помнит обо мне?',card:7,
+  intro:'Если память включена, ChatGPT может учитывать Ваши пожелания из прошлых бесед.',
+  caption:'Спросите в чате',prompt:'Что ты помнишь обо мне и о том, как мне удобно получать ответы?',
+  step:'Проверить память можно в приложении. Откройте «Настройки» → «Персонализация» → «Память».',
+  action:0,label:'Открыть чат',ref:'8590148'
+ },
+ skills:{
+  tab:'Навыки',title:'Где найти навыки?',card:5,
+  intro:'Навык помогает повторять задачу без долгих объяснений.',
+  step:'В приложении ChatGPT выберите «Плагины» → «Навыки» → «Установленные». Если на Plus такой вкладки нет, попробуйте пример в обычном чате.',
+  caption:'Прикрепите фото записки и напишите',prompt:'Составь список дел по этой записке. Неразборчивые слова отметь знаком вопроса.',
+  action:0,label:'Открыть чат',ref:'20001066'
+ },
+ plugins:{
+  tab:'Плагины',title:'Как подключить календарь?',card:5,
+  intro:'Откройте «Плагины» в меню ChatGPT. Найдите свой календарь. Перед подключением проверьте, какой доступ он запрашивает.',
+  caption:'После подключения',prompt:data[5][6],
+  action:5,label:'Открыть ChatGPT',ref:'20001256'
+ }
+}
+const miniKeys=Object.keys(miniTopics)
+function showMini(key){
+ const item=miniTopics[key]
+ const tabs=miniKeys.filter(k=>miniTopics[k].card===item.card).map(k=>
+  '<button data-mini="'+k+'"'+(key===k?' aria-current="page"':'')+'>'+miniTopics[k].tab+'</button>').join('')
+ const sample='<div class="quote"><strong>'+item.caption+'</strong><p id="prompt">'+item.prompt+'</p>'+copyButton()+'</div>'
+ const step=item.step?'<p>'+item.step+'</p>':''
+ const content='<p>'+item.intro+'</p>'+(key==='skills'?step+sample:sample+step)
+ const target=data[item.action][ios?4:3]
+ const paste=ios?'Удерживайте поле ввода и выберите «Вставить».':'Нажмите в поле ввода, затем нажмите Command + V.'
+ const help='<details><summary>Как вставить текст?</summary><p class="hint">'+paste+'</p></details>'
+ const source='<details><summary>Справка OpenAI</summary><a class="ghLink" target="_blank" rel="noopener noreferrer" href="https://help.openai.com/ru-ru/articles/'+item.ref+'">'+item.tab+'</a></details>'
+ openBox(item.title,content+'<a class="btn" href="'+target+'">'+item.label+'</a>'+help+(key==='about'?'<button class="moreTopic" data-lesson="7">Сколько осталось на Plus?</button>':'')+source)
+ $('#label').textContent=data[item.card][0]+(ios?' на iPhone':' на Mac')
+ body.insertAdjacentHTML('afterbegin','<nav class="topicTabs wide mini" aria-label="Темы раздела">'+tabs+'</nav>')
+ bindCopy()
+}
+function navigateMini(key){
+ syncGuideURL('#'+key)
+ showMini(key)
+}
+
 let urlTimer
 function syncGuideURL(hash){
  clearTimeout(urlTimer)
  if(location.hash===hash)return
- const inLesson=pageKeys.includes(location.hash.slice(1).split('/')[0])
+ const inLesson=miniKeys.includes(location.hash.slice(1))||pageKeys.includes(location.hash.slice(1).split('/')[0])
  if(!hash){
   if(inLesson)history.replaceState(null,'',location.pathname+location.search)
   return
@@ -482,6 +537,7 @@ function syncGuideURL(hash){
 function readGuide(){
  clearTimeout(urlTimer)
  const [key,chosen]=location.hash.slice(1).split('/')
+ if(miniKeys.includes(key))return showMini(key)
  const n=pageKeys.indexOf(key)
  if(n<0){if(modal.open)modal.close();return}
  lesson(n,Math.max(0,suggestions.findIndex(row=>row.key===chosen)))
@@ -494,6 +550,8 @@ function navigateTo(n,key=''){
  }else lesson(n,Math.max(0,suggestions.findIndex(row=>row.key===key)))
 }
 document.addEventListener('click',e=>{
+ const mini=e.target.closest('[data-mini]')
+ if(mini)return navigateMini(mini.dataset.mini)
  const top=e.target.closest('.jump a')
  if(top && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey){
   e.preventDefault();navigateTo(pageKeys.indexOf(top.hash.slice(1)));return
