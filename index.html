@@ -219,9 +219,24 @@ dialog::backdrop{background:#0b1c3e80;backdrop-filter:blur(4px)}body:has(dialog[
 @media(max-width:560px){.topicTabs{margin-bottom:13px}.topicTabs button{font-size:.96rem;letter-spacing:-.025em}.topicTabs.wide{grid-template-columns:1fr 1fr}.body .pickerHint{font-size:1rem}.picker .advice{padding:15px}.picker #prompt,.picker #why{font-size:1rem}.picker .variants button{font-size:.98rem}.picker #adviceTitle{font-size:1.16rem}.body h2{margin-bottom:9px}}
 @media(max-width:405px){.topicTabs:not(.compact){grid-template-columns:1fr 1fr}.topicTabs.compact{gap:1px;padding:3px}.topicTabs.compact button{padding-inline:1px;font-size:.925rem}.bar{padding:9px 15px 7px}.body{padding-inline:15px}.picker .variants button{font-size:.94rem}.picker .variants{gap:6px}}
 @media(max-width:355px){.topicTabs.compact{grid-template-columns:1fr 1fr}.picker .variants button{font-size:.935rem}.body h2{font-size:1.45rem}}
-.topicTabs.mini{grid-template-columns:1fr 1fr}.body:has(.mini) summary{min-height:44px;display:list-item;padding:9px 0}.body:has(.mini) details{margin-top:5px}.body:has(.mini) .quote{margin:14px 0}.body:has(.mini) .btn{margin-top:14px}</style></head>
+.topicTabs.mini{grid-template-columns:1fr 1fr}.body:has(.mini) summary{min-height:44px;display:list-item;padding:9px 0}.body:has(.mini) details{margin-top:5px}.body:has(.mini) .quote{margin:14px 0}.body:has(.mini) .btn{margin-top:14px}
+.vpnNotice{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:12px 18px;font-size:1.115rem;line-height:1.32;color:#144575;font-weight:760;letter-spacing:-.018em;border:1px solid #c8dbee;margin-top:18px;border-radius:16px;background:#edf6ff;text-align:left;min-height:48px}
+.vpnNotice:hover{background:#e2eeff;border-color:#487bc2}
+.vpnNotice svg{width:24px;height:24px}
+.vpnNotice svg:last-child{width:18px}
+.body .happOpen{background:#1b50d7}
+.body .happHelp{margin:5px 0 11px}
+.happHelp summary{padding:10px 0;min-height:44px}
+.happHelp .hint{margin-top:0;margin-bottom:12px}
+.vpnSteps section{padding:14px 17px;border-radius:16px;background:#e1f7ee;color:#114f40}
+.vpnSteps h3{line-height:1.35;font-size:1.1em;letter-spacing:-.02em}
+.vpnSteps p{margin:5px 0 0;color:#142139;line-height:1.45}
+.vpnSteps section+section{margin-top:11px;background:#f0f4fc;color:#153f91}
+.vpnHint{margin-top:0}
+@media(max-width:600px){.vpnNotice{font-size:1.03rem;padding:10px;gap:8px;margin-top:14px}.vpnSteps section{padding:13px 15px}}
+</style></head>
 <body><header><div class="logo">ChatGPT</div><div class="device"><button class="help">Как открыть приложение?</button><div class="switch" aria-label="Устройство" role="group"><button id="mac">Mac</button><button id="ios">iPhone</button></div></div></header>
-<div class="hero"><h1>Что умеет <span>ChatGPT?</span></h1><p>Нажмите на картинку, чтобы увидеть пример, или сразу откройте приложение.</p><nav aria-label="Короткие уроки" class="jump"></nav></div>
+<div class="hero"><h1>Что умеет <span>ChatGPT?</span></h1><button type="button" class="vpnNotice" data-mini="vpn" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3.8 5.5V12q0 6 8.2 10 8.2-4 8.2-10V5.5Z"/><path d="M12 7v4m-3.1-1.6a4 4 0 1 0 6.2 0"/></svg><span>Сначала проверьте VPN в Happ</span><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 4 6 6-6 6"/></svg></button><nav aria-label="Короткие уроки" class="jump"></nav></div>
 <main aria-label="Возможности ChatGPT"></main>
 <div class="lessons"></div>
 <footer><p id="note"></p><button class="help">Как открыть приложение?</button></footer>
@@ -427,6 +442,7 @@ function lesson(n,choice=0){
  const d=lessons[n],g=Math.floor(n/4),k=n%4
  const extra=d.file?(ios?'На iPhone нажмите «+» рядом с сообщением и выберите файл или снимок.':'На Mac перетащите PDF в поле сообщения или нажмите «+» и выберите файл.'):''
  let html='<p'+(d.chooser?' class="pickerHint"':'')+'>'+d.intro+'</p>'
+ if(n===0)html='<button class="moreTopic vpnHint" data-mini="vpn">Как включить VPN в Happ?</button>'+html
  if(extra)html+='<p>'+extra+'</p>'
  if(d.items)html+='<dl class="defs">'+d.items.map(([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>').join('')+'</dl>'
  if(d.steps)html+='<ol class="steps">'+d.steps.map(s=>'<li>'+s+'</li>').join('')+'</ol>'
@@ -494,10 +510,22 @@ const miniTopics={
   action:5,label:'Открыть ChatGPT',ref:'20001256'
  }
 }
-const miniKeys=Object.keys(miniTopics)
+const miniKeys=Object.keys(miniTopics).concat('vpn')
+function showVPN(){
+ const manual=ios?'На iPhone нажмите значок Happ на экране «Домой».':'На Mac нажмите ⌘ и пробел, введите Happ и нажмите Return.'
+ const guide='<p>Проверьте VPN на том устройстве, где будете пользоваться ChatGPT.</p>'+
+ '<a class="btn happOpen" href="happ://">Открыть Happ</a>'+
+ '<details class="happHelp"><summary>Happ не открылся?</summary><p class="hint">'+manual+'</p></details>'+
+ '<div class="vpnSteps"><section><h3>Если уже написано «Подключен»</h3><p>Всё готово. Больше ничего в Happ нажимать не нужно.</p></section>'+
+ '<section><h3>Если VPN выключен</h3><p>В профиле «Семейный VPN Plus» нажмите кнопку подключения один раз. Дождитесь надписи «Подключен».</p></section></div>'+
+ '<a class="btn" href="'+data[0][ios?4:3]+'">Открыть ChatGPT</a>'
+ openBox('Как включить VPN?',guide)
+ $('#label').textContent=ios?'Happ на iPhone':'Happ на MacBook'
+}
 function showMini(key){
+ if(key==='vpn')return showVPN()
  const item=miniTopics[key]
- const tabs=miniKeys.filter(k=>miniTopics[k].card===item.card).map(k=>
+ const tabs=Object.keys(miniTopics).filter(k=>miniTopics[k].card===item.card).map(k=>
   '<button data-mini="'+k+'"'+(key===k?' aria-current="page"':'')+'>'+miniTopics[k].tab+'</button>').join('')
  const sample='<div class="quote"><strong>'+item.caption+'</strong><p id="prompt">'+item.prompt+'</p>'+copyButton()+'</div>'
  const step=item.step?'<p>'+item.step+'</p>':''
