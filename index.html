@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Что умеет ChatGPT | Первые шаги и GitHub</title>
+<title>Что умеет ChatGPT | Примеры для Mac и iPhone</title>
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f8f9fd">
-<meta name="description" content="Первые шаги в ChatGPT и GitHub. Наглядные примеры и кнопки запуска ChatGPT для Mac и iPhone.">
+<meta name="description" content="Как поговорить с ChatGPT, выбрать модель, проверить лимиты Plus, поручить дело Dot и подключить GitHub к Codex.">
 <style>
 @font-face {
   font-family: 'Manrope';
@@ -159,18 +159,42 @@ dialog::backdrop{background:#0b1c3e80;backdrop-filter:blur(4px)}body:has(dialog[
 .exercise .demoText{margin:10px 0;font-weight:620;font-size:1.1rem;line-height:1.52}
 .exercise .hint{font-size:.995rem}
 .exercise .copy{margin:0}
-.exercise .change{font-weight:740;color:#90351a}
-.exercise .change.after{color:#04604f}
-.demoText mark{background:#d6f2e7;padding:0 2px;color:#075c42}
 .ghLink{display:block;color:#1949be;font-weight:730;text-decoration:underline;text-underline-offset:3px;margin:13px 0}
 .body .ghLink.btn{color:white;text-decoration:none}
 @media(max-width:850px){.coursehead{padding:17px}.coursehead h2{font-size:1.38rem}.coursehead svg{width:30px;height:30px}.lessons{gap:15px}.lesson{padding:16px}.lesson b{font-size:1.09rem}.lesson small{font-size:1rem}}
 @media(max-width:710px){.lessons{grid-template-columns:1fr;margin-top:25px;gap:23px}.course{border-radius:18px}}
 @media(max-width:600px){.hero{padding:22px 0 18px}.jump{gap:8px;margin-top:14px}.jump a{gap:6px;min-height:44px;padding:8px 9px;font-size:1rem;flex:1;letter-spacing:-.022em}.jump a svg{width:18px;height:18px}.coursehead h2{font-size:1.44rem}.lesson svg{width:21px}.variants button{font-size:.99rem}}
 @media(max-width:390px){.jump a svg{display:none}.jump a{padding:6px 3px}}
+.jump a:nth-child(2){background:#ffefd6;color:#854607}
+.course:nth-child(2){--course:#914608;--tint:#fff0d6}
+.jump a:nth-child(3){background:#d9f6ec;color:#03604d}
+.course:nth-child(3){--course:#006857;--tint:#d9f6ec}
+.variants.tasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.variants button{padding:7px 5px;line-height:1.26;overflow-wrap:anywhere}
+.variants.tasks button{padding:10px 6px}
+.tasks+.x{display:none}
+.exercise:has(.tasks) .demoText{color:#1547bd;font-size:1.24rem;font-weight:800;line-height:1.35}
+#sample:empty{display:none}
+#sample{font-size:1.04rem;line-height:1.45;border-top:1px solid #cddbf9;padding-top:12px}
+.defs dt{font-weight:780;color:#194abf;margin:13px 0 2px}
+.defs dd{margin:0;line-height:1.46}
+.steps{padding-left:26px;margin:17px 0}
+.steps li{padding-left:6px;margin-bottom:12px}
+.steps li::marker{font-weight:780;color:#194abf}
+.meter{background:#f3f6fd;padding:17px 20px;margin:19px 0;border-radius:16px}
+.meter div{display:flex;justify-content:space-between;font-size:1.02rem;margin-top:12px}
+.meter p{font-size:1rem;margin-top:15px;line-height:1.45}
+.meter .rail{height:10px;background:#d9e3f7;border-radius:8px;margin-top:5px}
+.meter i{width:60%;height:100%;border-radius:8px;background:#1a68d2}
+.jump a{flex:none}
+.moreTopic{display:block;color:#1949be;font-weight:740;text-align:left;min-height:44px;margin:5px 0;width:100%;font-size:1.02rem}
+.moreTopic:hover{text-decoration:underline}
+@media(max-width:850px){.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:510px;margin-left:auto;margin-right:auto}.jump a{padding:8px 4px;line-height:1.25}.jump a svg{display:none}}
+@media(max-width:420px){.variants button{font-size:.95rem}.jump a{font-size:.98rem}.bar {font-size:.93rem}.exercise{padding:13px}.steps{padding-left:21px}}
+@media(max-width:350px){.variants:not(.tasks){flex-wrap:wrap}.variants:not(.tasks) button{min-width:77px}.variants.tasks{grid-template-columns:1fr}.exercise:has(.tasks) .demoText{font-size:1.12rem}}
 </style></head>
 <body><header><div class="logo">ChatGPT</div><div class="device"><button class="help">Как открыть приложение?</button><div class="switch" aria-label="Устройство" role="group"><button id="mac">Mac</button><button id="ios">iPhone</button></div></div></header>
-<div class="hero"><h1>Что умеет <span>ChatGPT?</span></h1><p>«Открыть» запускает приложение. «Пример» показывает, что можно спросить.</p><nav aria-label="Короткие уроки" class="jump"></nav></div>
+<div class="hero"><h1>Что умеет <span>ChatGPT?</span></h1><p>Нажмите «Пример», чтобы увидеть готовый вопрос, или сразу откройте приложение.</p><nav aria-label="Короткие уроки" class="jump"></nav></div>
 <main aria-label="Возможности ChatGPT"></main>
 <div class="lessons"></div>
 <footer><p id="note"></p><button class="help">Как открыть приложение?</button></footer>
@@ -230,6 +254,8 @@ function help(){
 function example(i){
  const d=data[i],step=ios&&i===6?'Если на iPhone нет Codex, откройте его на Mac. На телефоне можно начать с описания программы в чате.':d[7]
  openBox(d[0],'<p>'+d[5]+'</p><div class="quote"><strong>'+(i===7?'Текст для настроек':i===1?'Что сказать':'Пример запроса')+'</strong><p id="prompt">'+d[6]+'</p>'+copyButton()+'</div><p>'+step+'</p>'+launch(i,true)+'<details><summary>Как вставить текст?</summary><p class="hint">'+(ios?'Удерживайте поле ввода и выберите «Вставить».':'Нажмите в поле ввода, затем нажмите Command + V.')+'</p></details>')
+ const extra={0:[4,'Как выбрать модель?'],1:[8,'Голос или диктовка?'],3:[9,'Чем работа отличается от Dot?'],4:[10,'Как дать поручение Dot?'],6:[13,'Как подключить GitHub?'],7:[7,'Сколько осталось на Plus?']}[i]
+ if(extra)body.insertAdjacentHTML('beforeend','<button class="moreTopic" data-lesson="'+extra[0]+'">'+extra[1]+'</button>')
  bindCopy()
 }
 function copyButton(){return '<button class="copy" aria-live="polite">'+icon('copy')+'Скопировать текст</button>'}
@@ -252,9 +278,7 @@ $('#mac').onclick=()=>{ios=false;draw()};$('#ios').onclick=()=>{ios=true;draw()}
 paths.book='<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/><path d="M5 9q2-.5 4 .5M15 9.5q2-1 4-.5"/>'
 paths.branch='<circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="5" r="2.6"/><path d="M6 8v8m12-8c0 9-12 1-12 9"/>'
 paths.expand='<circle cx="12" cy="12" r="9"/><path d="M8 12h8m-4-4v8"/>'
-const repo='https://github.com/Sa-n4e-zzz/inzhener-gpt'
-const groups=[['start','С чего начать','book'],['github','Основы GitHub','branch']]
-const lessons=[
+const firstLessons=[
  {title:'Как задать первый вопрос',sub:'Научитесь уточнять, какой ответ Вам нужен.',intro:'Назовите задачу, важное условие и вид ответа. Сравните два вопроса про одну и ту же поездку.',variants:[
  ['Коротко','Что посмотреть в Казани?','Подойдёт, если Вы только собираете идеи.'],
  ['Точнее','У меня три часа в Казани. Начну у Кремля и хочу пройти не больше двух километров. Предложи три остановки и укажи время на каждую.','У ChatGPT теперь есть точка старта, ограничение по расстоянию и форма ответа.']
@@ -262,39 +286,113 @@ const lessons=[
  {title:'Как продолжить разговор',sub:'Уточните ответ или найдите старый чат.',intro:'Если тема та же, пишите в том же разговоре. Например, после ответа о поездке поменяйте одно условие.',prompt:'А если пойдёт дождь? Замени прогулку музеем и оставь те же три часа.',tip:'Чтобы вернуться к разговору, откройте поиск по чатам и введите «Казань». На другом устройстве войдите в ту же учётную запись. Для новой темы начните новый чат.',again:true},
  {title:'Как приложить документ',sub:'Попросите найти важное в файле или на фото.',intro:'Для тренировки возьмите инструкцию к бытовому прибору. Не отправляйте пароли, подписи и чужие личные данные.',prompt:'Найди в инструкции, как включить таймер. Укажи раздел или страницу и процитируй нужную строку. Если это не описано, скажи об этом.',tip:'Убедитесь, что имя файла появилось в чате. Отправьте вопрос и сверьте ответ с указанной страницей.',file:true},
  {title:'Как проверить ответ',sub:'Найдите источник, дату и точную цитату.',intro:'Расписание и цены меняются. Попросите поискать свежие сведения и дать ссылку прямо на сайт организации.',prompt:'Найди на официальном сайте музея-заповедника «Казанский Кремль» часы работы на ближайшую субботу. Укажи дату, название музея и ссылку на расписание.',tip:'Откройте ссылку и проверьте, о каком здании и какой дате идёт речь. Если источник недоступен, считайте сведения непроверенными.'},
- {title:'Что хранится на GitHub',sub:'Откройте файлы этой инструкции.',intro:'GitHub хранит файлы проекта и историю правок. Папку проекта с этой историей называют репозиторием.',tip:'В списке файлов найдите README.md с описанием и index.html с самой страницей. GitHub Pages показывает эту страницу по обычной ссылке.',link:['Посмотреть файлы на GitHub','']},
- {title:'Что изменилось в программе',sub:'Сравните две версии одной кнопки.',intro:'Когда автор сохраняет набор изменений в истории проекта, получается коммит. Вот учебный пример для кнопки списка дел.',variants:[
- ['Было','Добавить','Непонятно, что именно появится после нажатия.'],
- ['Стало','Добавить дело','Поменялся только текст кнопки. Действие осталось прежним.']
- ],tip:'Откройте историю этой инструкции. Выберите запись «Добавлены первые шаги и основы GitHub». В ней видны добавленные строки со знаком «+» и удалённые со знаком «−».',link:['Открыть историю на GitHub','/commits/main/']},
- {title:'Как связаны Codex и GitHub',sub:'Разберите одну доработку от идеи до проверки.',intro:'В чате можно обсудить идею. Codex поможет изменить файлы и проверить программу. На GitHub можно сохранить проверенную версию и позже посмотреть правки.',prompt:'Хочу добавить поиск в список дел. Сначала объясни, какие файлы потребуется изменить и как я проверю результат. Пока ничего не меняй.',tip:'Сначала откройте в Codex копию проекта. После доработки проверьте поиск по двум разным словам. Публикация изменений на GitHub требует отдельного действия.',codex:true},
- {title:'Что означают кнопки GitHub',sub:'Code, README, Commits, Issues и Pull requests.',intro:'Для знакомства достаточно открыть проект и посмотреть его файлы. Ничего сохранять или устанавливать не нужно.',glossary:[['Code','Файлы проекта.'],['README','Описание проекта и подсказки для начала работы.'],['Commits','История сохранённых изменений.'],['Issues','Вопросы, ошибки и задачи, если раздел включён.'],['Pull requests','Предложения внести изменения. Здесь можно обсудить и проверить правки до объединения с основной версией.']],tip:'Public означает, что проект доступен всем. В Private доступ ограничен. Не добавляйте в проект пароли и ключи.',link:['Урок GitHub на русском','https://docs.github.com/ru/get-started/using-github/hello-world']}
 ]
+paths.talk='<path d="M3 9v6m4-10v14m5-17v20m5-17v14m4-10v6"/>'
+paths.dial='<path d="M3 18a10 10 0 1 1 18 0H3Z"/><circle cx="12" cy="14" r="1.7"/><path d="m13 13 4-5M6 10l1 1m5-6v2"/>'
+const groups=[
+ ['start','С чего начать','book'],
+ ['models','Модели и лимиты','dial'],
+ ['dot','Голос и Dot','talk'],
+ ['github','Codex и GitHub','branch']
+]
+const refs={
+ models:['Выбор модели','https://help.openai.com/ru-ru/articles/20001354'],
+ usage:['Лимиты Plus','https://help.openai.com/ru-ru/articles/6950777'],
+ work:['Модели в ChatGPT и Codex','https://help.openai.com/ru-ru/articles/20001275'],
+ voice:['Голосовой режим','https://help.openai.com/ru-ru/articles/20001274'],
+ dot:['Поручения для Dot','https://help.openai.com/ru-ru/articles/20001530'],
+ cloud:['Подключение проекта к Codex Cloud','https://learn.chatgpt.com/docs/environments/cloud-environments'],
+ local:['Работа с Codex','https://help.openai.com/ru-ru/articles/11369540'],
+ search:['Поиск в интернете','https://help.openai.com/ru-ru/articles/9237897']
+}
+const moreLessons=[
+ {title:'Какую модель выбрать',sub:'Выберите задачу и получите подсказку.',intro:'Для начала оставьте Default и Instant. Чтобы подобрать вариант для конкретного дела, выберите задачу ниже.',chooser:true,tip:'В чате нажмите название модели у поля ввода. В меню над ползунком можно выбрать конкретную модель. Подсказка на этой странице ничего в приложении не меняет.',refs:['models','work']},
+ {title:'Что значат Sol, Astra, Luna и Terra',sub:'Как читать названия в меню ChatGPT.',intro:'В названии GPT-6.2 Sol число 6.2 означает версию, а Sol обозначает семейство моделей.',items:[
+ ['GPT-6.2 Sol','Повседневный выбор. Сравнить два варианта, спланировать поездку, разобраться с настройками. В отдельной вкладке «Чат» может называться GPT-6.2.'],
+ ['GPT-6.3 Astra','Сложные задачи. Сопоставить несколько отчётов или найти причину ошибки в программе. Если видите только GPT-6.2 Astra, она тоже подходит.'],
+ ['GPT-6 Luna','Быстрые простые вопросы. Перевести фразу или придумать заголовок.'],
+ ['GPT-6.1 Terra','Если есть в меню, подойдёт для повседневных задач, например пересказать статью или объяснить снимок экрана.']
+ ],tip:'Список зависит от аккаунта и приложения. Если «Чат» и «Работа» разделены, поищите Astra в «Работе» или Codex.',refs:['models','work']},
+ {title:'Когда дать больше времени',sub:'Чем отличаются Instant, Medium, High и Fast.',intro:'Модель отвечает на вопрос, а уровень рассуждения задаёт, сколько времени она может потратить на решение. В режиме Default при движении ползунка может измениться и модель.',items:[
+ ['Instant','Быстрый ответ. Начните здесь, если хотите поговорить, перевести фразу или написать письмо.'],
+ ['Light и Medium','Для нескольких шагов. Попробуйте Light для простого плана и Medium для сравнения цен с учётом доставки.'],
+ ['High и выше','Для сложной проверки, когда нужно сопоставить много условий. Обычно дольше и требует больше лимита.'],
+ ['Fast','Настройка скорости ответа. Она может увеличить расход лимита. Для начала оставьте стандартную скорость.']
+ ],tip:'Если ChatGPT сам перешёл на более глубокое рассуждение, оно может остаться включённым. Перед следующим простым вопросом вернитесь к Instant.',refs:['models','work']},
+ {title:'Сколько осталось на Plus',sub:'Где найти остаток и когда лимит обновится.',intro:'Откройте профиль, затем «Настройки» и «Использование» (Usage). Там показаны Ваш остаток и время обновления. Одна сложная задача может израсходовать больше, чем несколько коротких.',usage:true,tip:'Если лимит исчерпан, дождитесь указанного времени. Для простого вопроса выберите «Продолжить с Instant» или начните новый чат на Instant. Новый чат не восстановит лимит и не возобновит остановленную задачу.',action:'usage',refs:['usage','voice','dot']},
+ {title:'Как поговорить вслух',sub:'Когда нажимать на волны, а когда на микрофон.',intro:'Хотите услышать ответ вслух? Нажмите значок звуковых волн рядом с полем сообщения. Разрешите доступ к микрофону, если приложение спросит.',prompt:'Давай поговорим о путешествиях. Помоги выбрать город на выходные. Задавай по одному вопросу и жди моего ответа.',caption:'Скажите вслух',tip:'Можно перебить и сказать «Чуть медленнее». Если нужно только набрать текст голосом, выберите диктовку у поля ввода. В самом разговоре микрофон включает и выключает звук с Вашей стороны.',action:'voice',refs:['voice']},
+ {title:'Чат, Работа или Dot?',sub:'Одна поездка, три разных просьбы.',intro:'Выберите, что хотите получить. Для каждой задачи есть свой пример.',choices:[
+ ['Чат','Куда съездить на выходные из Москвы, если я хочу провести в дороге не больше двух часов?','Подходит, когда хочется сразу обсудить варианты.',0],
+ ['Работа','Сделай таблицу расходов на выходные. Отдельно укажи дорогу, жильё и еду. Добавь формулу итоговой суммы.','Подходит, когда нужен файл. Если чат и работа объединены, просто попросите сделать таблицу.',3],
+ ['Dot','До пятницы каждый день в 10 утра проверяй прогноз погоды в Туле на субботу. Пиши мне только при изменениях.','Подходит, когда нужно вернуться к делу позже или повторять его по расписанию.',4]
+ ],tip:'Проверьте даты и город перед отправкой.',refs:['work','dot']},
+ {title:'Как дать поручение Dot',sub:'Настройте помощника и попробуйте одно задание.',intro:'Откройте Dot. При первом запуске следуйте подсказкам и выберите имя. Чтобы начать, достаточно простого поручения без доступа к почте и файлам.',prompt:'К завтрашнему утру подбери три выставки в Казани на ближайшие выходные. Дай адреса, цены и ссылки на сайты организаторов. Оставь результат здесь. Ничего не покупай.',tip:'Укажите город, срок и желаемый результат. После отправки можно закрыть приложение. Вернитесь в тот же разговор за ответом.',action:'dot',refs:['dot']},
+ {title:'Где результат и как остановить Dot',sub:'Проверьте задачу, поправьте или поставьте на паузу.',intro:'Откройте разговор с Dot, нажмите на имя или значок помощника и выберите Activity («Активность»). Откройте нужную задачу.',steps:[
+ 'Посмотрите, что уже сделано и ждёт ли Dot ответа от Вас.',
+ 'Чтобы поправить задание, напишите в том же разговоре «Оставь только бесплатные выставки».',
+ 'Для регулярного задания откройте меню «…» и нажмите Pause («Пауза»). Если пункта нет, откройте Edit («Изменить»). Вернуть расписание можно через Resume.'
+ ],tip:'У Dot на Plus есть дневной предел работы. При его достижении можно продолжать переписку, а новые задачи в других чатах придётся отложить до обновления лимита.',action:'dot',refs:['dot']},
+ {title:'Нужен ли мне GitHub?',sub:'Выберите, где сейчас лежит программа.',intro:'Codex помогает писать и проверять программу. GitHub хранит её файлы и версии. Выберите свой случай.',choices:[
+ ['На Mac','Откройте Codex на Mac и укажите папку с копией программы.','Можно работать с файлами на компьютере без подключения GitHub.',6],
+ ['На GitHub','Подключите проект к Codex Cloud.','Это удобно, если хотите дать задание на Mac и вернуться к нему с iPhone. Настройка описана в следующем уроке.',6],
+ ['Пока идея','Начните с описания программы.','Например, попросите «Сделай простой список дел с крупным шрифтом». На Mac можно начать в новой папке.',6]
+ ],noCopy:true,tip:'Если программа лежит только на Mac, подключение аккаунта GitHub само по себе её туда не перенесёт.',action:'code',refs:['local','cloud']},
+ {title:'Как подключить GitHub к Codex',sub:'Один раз выберите нужный проект на Mac.',intro:'Этот путь подходит, если программа уже на GitHub. Начните на Mac в приложении ChatGPT, в разделе Codex.',steps:[
+ 'В новой задаче откройте Work in и выберите Cloud. Затем нажмите Select environment и Create environment. Это настройка рабочего места для программы.',
+ 'Выберите проект в списке Repositories. Если появится Connect GitHub, войдите на GitHub и разрешите доступ к нужному проекту.',
+ 'Нажмите Get started. Codex изучит файлы, подготовит инструменты и попробует запустить проверки.',
+ 'Прочитайте отчёт. Если всё готово, нажмите Publish, затем Start a new task. Здесь Publish сохраняет облачную среду для заданий. Выпуск программы выполняется отдельно.'
+ ],tip:'В следующий раз выберите сохранённую среду. На iPhone откройте Codex и продолжите ту же облачную задачу. Если доступ уже настроен, заново подключать GitHub не нужно.',action:'code',refs:['cloud']},
+ {title:'Что дальше сделает Codex',sub:'Дайте одну задачу и опишите, как её проверить.',intro:'Когда проект открыт, можно объяснять задачу обычными словами. Codex сможет прочитать файлы, предложить правки и запустить доступные проверки.',prompt:'Добавь поиск в список дел. Если ввести «хлеб», должны остаться дела со словом «хлеб». После очистки поиска должны вернуться все. Проверь оба случая на тестовых данных. Покажи, что изменил. Ничего не отправляй на GitHub и не публикуй.',tip:'Если Codex попросит разрешение, посмотрите, какие файлы или действия ему нужны. Пароли и ключи в чат не вставляйте.',action:'code',refs:['local']},
+ {title:'Что проверить самому',sub:'Убедитесь, что доработка работает и данные на месте.',intro:'Попросите Codex показать результат и объяснить, как открыть пробную версию. Для проверки используйте вымышленные записи.',steps:[
+ 'Добавьте в пробной версии «Купить хлеб» и «Позвонить другу».',
+ 'Введите в поиске «хлеб». Должна остаться первая запись. Очистите поиск и убедитесь, что снова видны обе.',
+ 'Если что-то не так, опишите результат в той же задаче. Например, «После очистки вижу только одну запись. Исправь и повтори проверку».'
+ ],tip:'Сохранение на GitHub и выпуск для пользователей зависят от настроек проекта. Уточните у Codex, что уже сохранено и что произойдёт при отправке изменений.',again:true,refs:['cloud']}
+]
+const suggestions=[
+ ['Вопрос или письмо','Instant','Оставьте Default. Если выбираете вручную, попробуйте GPT-6.2 Sol или GPT-6 Luna.','Переведи эту фразу и предложи более вежливый вариант.'],
+ ['План или таблица','GPT-6.2 Sol · Medium','Полезно, когда надо выполнить несколько связанных шагов. Для простой таблицы можно начать с Instant.','Сравни три предложения, учти доставку и покажи расчёт общей суммы.'],
+ ['Несколько документов','GPT-6.3 Astra · High','Для сложных сопоставлений. Если задача сводится к пересказу одной страницы, начните с Sol.','Сверь даты и суммы в этих трёх документах. Для каждого расхождения укажи файл и страницу.'],
+ ['Программа','Codex · GPT-6.3 Astra','Для обычной правки начните с Medium. Для трудной ошибки в нескольких файлах попробуйте High.','Найди причину ошибки, покажи исправление и проверь, что оно работает.']
+]
+const lessons=firstLessons.concat(moreLessons)
 function renderLessons(){
  $('.jump').innerHTML=groups.map(([id,name,im])=>'<a href="#'+id+'">'+icon(im)+name+'</a>').join('')
  $('.lessons').innerHTML=groups.map(([id,name,im],g)=>'<section id="'+id+'" class="course" aria-labelledby="'+id+'-heading"><div class="coursehead">'+icon(im)+'<h2 id="'+id+'-heading">'+name+'</h2></div>'+lessons.slice(g*4,g*4+4).map((l,k)=>'<button class="lesson" data-lesson="'+(4*g+k)+'"><span><b>'+l.title+'</b><small>'+l.sub+'</small></span>'+icon('expand')+'</button>').join('')+'</section>').join('')
+}
+function limits(){
+ return '<div class="meter"><b>Пример остатка на Plus</b><div>За 5 часов <strong>0 %</strong></div><div class="rail"></div><div>За неделю <strong>60 %</strong></div><div class="rail"><i></i></div><p>В этом примере нужно дождаться обновления пятичасового лимита. Недельный остаток сохранится. Для работы нужен запас по обоим лимитам.</p></div>'+
+ '<p><b>Что расходует лимит?</b> На Plus постепенно вводят общий лимит. При таком учёте обычный текстовый ответ Instant его не расходует. Более глубокие рассуждения, голос, создание картинок и задачи Codex расходуют. Задания, которые Dot запускает в Work или Codex, тоже учитываются.</p><p>Если для голоса или другой функции показан отдельный срок, ориентируйтесь на него.</p>'
 }
 function lesson(n){
  const d=lessons[n],g=Math.floor(n/4),k=n%4,extra=d.file?(ios?'На iPhone нажмите «+» рядом с сообщением и выберите файл или снимок.':'На Mac перетащите PDF в поле сообщения или нажмите «+» и выберите файл.'):''
  let html='<p>'+d.intro+'</p>'
  if(extra)html+='<p>'+extra+'</p>'
- if(d.variants)html+='<div class="exercise"><div class="variants">'+d.variants.map(([v],i)=>'<button data-variant="'+i+'">'+v+'</button>').join('')+'</div><div aria-live="polite"><p class="demoText" id="prompt"></p><p class="hint" id="why"></p></div>'+(!g?copyButton():'')+'</div>'
- if(d.prompt)html+='<div class="quote"><strong>'+(d.again?'Следующее сообщение':'Пример запроса')+'</strong><p id="prompt">'+d.prompt+'</p>'+copyButton()+'</div>'
- if(d.glossary)html+='<dl>'+d.glossary.map(([a,b])=>'<dt><b>'+a+'</b></dt><dd style="margin:0 0 11px">'+b+'</dd>').join('')+'</dl>'
- html+='<p>'+d.tip+'</p>'
- if(d.link){
-  const [label,path]=d.link
-  html+='<a class="btn ghLink" target="_blank" rel="noopener noreferrer" href="'+(path.startsWith('https:')?path:repo+path)+'">'+label+'</a>'
- }else if(d.again){
-  html+='<a class="btn" href="'+(ios?root+'open-app':'codex://launch')+'">Открыть ChatGPT</a>'
- }else html+=launch(d.codex?6:0,true)
+ if(d.items)html+='<dl class="defs">'+d.items.map(([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>').join('')+'</dl>'
+ if(d.steps)html+='<ol class="steps">'+d.steps.map(s=>'<li>'+s+'</li>').join('')+'</ol>'
+ if(d.usage)html+=limits()
+ const choices=d.chooser?suggestions:d.choices||d.variants
+ if(choices)html+='<div class="exercise"><div class="variants'+(d.chooser?' tasks':'')+'">'+choices.map(([v],i)=>'<button data-variant="'+i+'">'+v+'</button>').join('')+'</div><div aria-live="polite"><p class="demoText" id="prompt"></p><p class="hint" id="why"></p><p id="sample"></p></div>'+(!d.chooser&&!d.noCopy?copyButton():'')+'</div>'
+ if(d.prompt)html+='<div class="quote"><strong>'+(d.caption||(d.again?'Следующее сообщение':'Пример запроса'))+'</strong><p id="prompt">'+d.prompt+'</p>'+copyButton()+'</div>'
+ html+='<p>'+d.tip+'</p><div id="action"></div>'
+ if(d.refs)html+='<details><summary>Справка OpenAI</summary>'+d.refs.map(key=>'<a class="ghLink" target="_blank" rel="noopener noreferrer" href="'+refs[key][1]+'">'+refs[key][0]+'</a>').join('')+'</details>'
  html+='<div class="next">'+(k?'<button class="previous" data-lesson="'+(n-1)+'">Назад</button>':'<span></span>')+(k<3?'<button data-lesson="'+(n+1)+'">Следующий урок</button>':'<button class="finish">Все темы</button>')+'</div>'
  openBox(d.title,html)
  $('#label').textContent=groups[g][1]+' · '+(k+1)+' из 4'
- if(d.variants){
+ function action(j){
+  if(d.action==='usage')return '<a class="btn" href="'+(ios?root+'settings':'codex://settings')+'">Открыть настройки</a>'
+  if(d.again)return '<a class="btn" href="'+(ios?root+'open-app':'codex://launch')+'">Открыть ChatGPT</a>'
+  const i=d.chooser?(j===3?6:0):d.choices?d.choices[j][3]:({voice:1,dot:4,code:6}[d.action]||0)
+  return launch(i,true)
+ }
+ $('#action').innerHTML=action(0)
+ if(choices){
   function pick(j){
    $$('.variants button').forEach((el,i)=>el.setAttribute('aria-pressed',String(j===i)))
-   $('#prompt').textContent=d.variants[j][1];$('#why').textContent=d.variants[j][2]
+   $('#prompt').textContent=choices[j][1];$('#why').textContent=choices[j][2]
+   if(d.chooser)$('#sample').textContent='«'+choices[j][3]+'»'
+   $('#action').innerHTML=action(j)
    if($('.copy'))$('.copy').innerHTML=icon('copy')+'Скопировать текст'
   }
   $$('.variants button').forEach((b,j)=>b.onclick=()=>pick(j))
