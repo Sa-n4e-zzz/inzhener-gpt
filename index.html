@@ -234,9 +234,23 @@ dialog::backdrop{background:#0b1c3e80;backdrop-filter:blur(4px)}body:has(dialog[
 .vpnSteps section+section{margin-top:11px;background:#f0f4fc;color:#153f91}
 .vpnHint{margin-top:0}
 @media(max-width:600px){.vpnNotice{font-size:1.03rem;padding:10px;gap:8px;margin-top:14px}.vpnSteps section{padding:13px 15px}}
+
+.firstSteps{display:flex;align-items:stretch;justify-content:center;gap:12px;margin:18px auto 0}
+.firstSteps .vpnNotice{margin:0}
+.firstSteps .tryNow{color:white;background:#1b50d7;border-color:#1b50d7;justify-content:center}
+.firstSteps .tryNow:hover{background:#123da6}
+.tryNow svg:last-child{width:22px;height:22px}
+.body .topicTabs.practiceTabs{grid-template-columns:1fr 1fr 1.28fr}
+.body:has(.practiceTabs) .hint{font-size:1.04rem;line-height:1.44}
+.body:has(.practiceTabs) .quote{margin-bottom:10px}
+.body:has(.practiceTabs) .btn{margin-top:5px}
+.body:has(.practiceTabs) .happHelp{margin:0 0 8px}
+.body:has(.practiceTabs) .happHelp .hint{margin-top:0}
+@media(max-width:650px){.firstSteps{flex-direction:column;max-width:380px;gap:8px;margin-top:14px}.firstSteps .vpnNotice{font-size:1.04rem;min-height:48px;padding:10px 8px}.firstSteps+.jump{margin-top:12px}.firstSteps .vpnNotice span{text-wrap:balance}}
+@media(max-width:355px){.body .topicTabs.practiceTabs button{padding-inline:1px;font-size:.95rem}dialog:has(.practiceTabs) #label{font-size:.98rem}}
 </style></head>
 <body><header><div class="logo">ChatGPT</div><div class="device"><button class="help">Как открыть приложение?</button><div class="switch" aria-label="Устройство" role="group"><button id="mac">Mac</button><button id="ios">iPhone</button></div></div></header>
-<div class="hero"><h1>Что умеет <span>ChatGPT?</span></h1><button type="button" class="vpnNotice" data-mini="vpn" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3.8 5.5V12q0 6 8.2 10 8.2-4 8.2-10V5.5Z"/><path d="M12 7v4m-3.1-1.6a4 4 0 1 0 6.2 0"/></svg><span>Сначала проверьте VPN в Happ</span><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 4 6 6-6 6"/></svg></button><nav aria-label="Короткие уроки" class="jump"></nav></div>
+<div class="hero"><h1>Что умеет <span>ChatGPT?</span></h1><div class="firstSteps"><button type="button" class="vpnNotice" data-mini="vpn" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3.8 5.5V12q0 6 8.2 10 8.2-4 8.2-10V5.5Z"/><path d="M12 7v4m-3.1-1.6a4 4 0 1 0 6.2 0"/></svg><span>Сначала проверьте VPN в Happ</span><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 4 6 6-6 6"/></svg></button><button type="button" class="vpnNotice tryNow" data-mini="try" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4Z" fill="currentColor" stroke-linejoin="round"/></svg>Попробуйте сами</button></div><nav aria-label="Короткие уроки" class="jump"></nav></div>
 <main aria-label="Возможности ChatGPT"></main>
 <div class="lessons"></div>
 <footer><p id="note"></p><button class="help">Как открыть приложение?</button></footer>
@@ -510,7 +524,34 @@ const miniTopics={
   action:5,label:'Открыть ChatGPT',ref:'20001256'
  }
 }
-const miniKeys=Object.keys(miniTopics).concat('vpn')
+const practice=[
+ {key:'try',tab:'Голос',title:'Расскажите историю',
+  get step(){return ios?'Откройте голосовой режим. Если видите обычный чат, нажмите значок звуковых волн.':'Откройте чат и нажмите значок звуковых волн рядом с полем сообщения.'},
+  prompt:'Хочу рассказать про свою первую работу. Задай мне три вопроса по одному. Потом составь из моих ответов короткий рассказ.',
+  tip:'Дождитесь первого вопроса и ответьте своими словами.'},
+ {key:'try-photo',tab:'Фото',title:'Разберите записку',
+  get step(){return ios?'В чате нажмите «+» и сфотографируйте список дел или выберите готовое фото.':'Перетащите фотографию записки в поле сообщения в чате.'},
+  prompt:'Составь список дел по этой записке. Что не удалось прочитать, отметь знаком вопроса.',
+  tip:'Сравните список с запиской. Если что-то пропущено, попросите добавить.'},
+ {key:'try-file',tab:'Документ',title:'Разберитесь в письме',
+  get step(){return 'Возьмите письмо без личных данных. '+(ios?'В чате нажмите «+» и выберите файл с письмом.':'Перетащите файл PDF или Word в поле сообщения в чате.')},
+  prompt:'Я получил это письмо. Объясни простыми словами, что от меня хотят и до какого числа. Покажи, где это написано. Если срока нет, так и скажи.',
+  tip:'Сверьте дату с письмом. Затем можно попросить «Помоги составить короткий ответ».'}
+]
+function showPractice(index){
+ const item=practice[index], voice=index===0
+ const tabs=practice.map((p,i)=>'<button data-mini="'+p.key+'"'+(index===i?' aria-current="page"':'')+'>'+p.tab+'</button>').join('')
+ const sample='<div class="quote"><strong>'+(voice?'Скажите вслух':'Продиктуйте или скопируйте')+'</strong><p id="prompt">'+item.prompt+'</p>'+(voice?'':copyButton())+'</div>'
+ const action='<a class="btn" href="'+data[voice?1:0][ios?4:3]+'">'+(voice&&ios?'Открыть голосовой режим':'Открыть чат')+'</a>'
+ const dictation=voice?'':'<details class="happHelp"><summary>Как продиктовать вопрос?</summary><p class="hint">Нажмите микрофон у поля сообщения, скажите вопрос и остановите запись. Проверьте текст и нажмите стрелку отправки.</p></details>'
+ const next=practice[index+1]
+ const footer='<div class="next"><button class="finish">На главную</button>'+(next?'<button data-mini="'+next.key+'">Дальше · '+next.tab+' →</button>':'')+'</div>'
+ openBox(item.title,'<p>'+item.step+'</p>'+sample+dictation+action+'<p class="hint">'+item.tip+'</p>'+footer)
+ $('#label').textContent='Попробуйте сами · '+(index+1)+' из '+practice.length
+ body.insertAdjacentHTML('afterbegin','<nav class="topicTabs practiceTabs" aria-label="Выберите пример">'+tabs+'</nav>')
+ if(!voice)bindCopy()
+}
+const miniKeys=Object.keys(miniTopics).concat('vpn',practice.map(p=>p.key))
 function showVPN(){
  const manual=ios?'На iPhone нажмите значок Happ на экране «Домой».':'На Mac нажмите ⌘ и пробел, введите Happ и нажмите Return.'
  const guide='<p>Проверьте VPN на том устройстве, где будете пользоваться ChatGPT.</p>'+
@@ -524,6 +565,8 @@ function showVPN(){
 }
 function showMini(key){
  if(key==='vpn')return showVPN()
+ const index=practice.findIndex(p=>p.key===key)
+ if(index>=0)return showPractice(index)
  const item=miniTopics[key]
  const tabs=Object.keys(miniTopics).filter(k=>miniTopics[k].card===item.card).map(k=>
   '<button data-mini="'+k+'"'+(key===k?' aria-current="page"':'')+'>'+miniTopics[k].tab+'</button>').join('')
